@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "dataFile": "data/benefits.json",
+  "dataVersion": "2026.12.08",
+  "asOfDefault": "2026-12-08",
+  "description": "资格边界测试夹具。消费方可按 profile 与 benefitId 对待测权益执行匹配，并与 expectedGroup/expectedReasonCode 对照；子档、地区、付费/试用、家庭成员、来源时效和来源冲突均以本文件中的显式值表示，不应根据套餐等级推断未写出的条件。",
+  "profileFields": {
+    "plan": "plus | pro | ultra | null；null 表示尚未设置订阅，应用不进入「我的权益」（整体隐藏），应引导先设置套餐",
+    "subTier": "plus: 400gb | 2tb；pro: 5tb | 10tb；ultra: 5x | 20x；null 表示子档不确定",
+    "region": "ISO 3166-1 alpha-2 大写地区码；null 表示地区不确定",
+    "billing": "paid | trial | null；null 表示付费/试用不确定",
+    "role": "owner | family | null；owner 指套餐管理员，family 指家庭组成员，null 表示不确定"
+  },
+  "groupSemantics": {
+    "matched": "至少一条规则为 confirmed，所有已填维度均满足，规则无未自动化的 extraRequirements，且其关联来源并非全部超过 30 天未复核。",
+    "needsConfirmation": "仍有未被明确冲突排除的规则，但存在信息缺口（子档/地区/付费/角色不确定）、来源待复核、verifyStatus=unknown 或存在无法自动判断的 extraRequirements。",
+    "hidden": "所有规则都因已填条件明确冲突而被排除，或该权益没有任何候选规则。"
+  },
+  "reasonCodes": {
+    "all_conditions_match": "全部条件满足",
+    "plan_mismatch": "套餐不在规则允许范围",
+    "variant_mismatch": "子档不在规则允许范围",
+    "region_mismatch": "地区不在规则允许范围",
+    "billing_mismatch": "付费状态不在规则允许范围",
+    "role_mismatch": "家庭角色不在规则允许范围",
+    "no_candidate": "没有候选规则",
+    "plan_unknown": "尚未设置套餐，不进入「我的权益」",
+    "variant_unknown": "子档未填写，无法判断",
+    "region_unknown": "地区未填写，无法判断",
+    "billing_unknown": "付费/试用状态未填写，无法判断",
+    "role_unknown": "本人/家庭成员角色未填写，无法判断",
+    "verify_unknown": "规则本身标记为待确认",
+    "extra_requirements": "存在无法自动判断的额外前置条件",
+    "source_stale": "来源核实日期超过 30 天，规则需复核"
+  },
+  "cases": [
+    {
+      "id": "plus-400gb-storage-matched",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "400 GB",
+      "note": "Plus 400 GB 子档与套餐、地区、付费状态均匹配。"
+    },
+    {
+      "id": "plus-2tb-storage-matched",
+      "profile": { "plan": "plus", "subTier": "2tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "2 TB",
+      "note": "Plus 2 TB 子档命中 2 TB 规则，而不是 400 GB 规则。"
+    },
+    {
+      "id": "plus-2tb-meet-calendar-matched",
+      "profile": { "plan": "plus", "subTier": "2tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "meet-calendar-premium",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "note": "Meet/Calendar 高级功能只随 Plus 2 TB 子档提供。"
+    },
+    {
+      "id": "plus-400gb-meet-calendar-hidden",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "meet-calendar-premium",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "variant_mismatch",
+      "note": "Plus 400 GB 子档不包含 Meet/Calendar 高级功能，不能因同属 Plus 而继承 2 TB 子档权益。"
+    },
+    {
+      "id": "pro-5tb-storage-matched",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "GB", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "5 TB",
+      "note": "Pro 5 TB 子档在地区无额外限制。"
+    },
+    {
+      "id": "pro-10tb-storage-matched",
+      "profile": { "plan": "pro", "subTier": "10tb", "region": "DE", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "10 TB",
+      "note": "Pro 10 TB 子档命中 10 TB 规则。"
+    },
+    {
+      "id": "pro-unknown-variant-storage-needs",
+      "profile": { "plan": "pro", "subTier": null, "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "variant_unknown",
+      "note": "Pro 有 5 TB 和 10 TB 两条规则，子档不确定时不能猜容量。"
+    },
+    {
+      "id": "ultra-5x-storage-matched",
+      "profile": { "plan": "ultra", "subTier": "5x", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "20 TB",
+      "note": "Ultra 5x 对应 20 TB 规则。"
+    },
+    {
+      "id": "ultra-20x-storage-matched",
+      "profile": { "plan": "ultra", "subTier": "20x", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "30 TB",
+      "note": "Ultra 20x 对应 30 TB 规则，不能继承 5x 的 20 TB。"
+    },
+    {
+      "id": "ultra-unknown-variant-storage-needs",
+      "profile": { "plan": "ultra", "subTier": null, "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "variant_unknown",
+      "note": "Ultra 5x/20x 容量不同，子档不确定时为需确认。"
+    },
+    {
+      "id": "ultra-5x-gdp-matched",
+      "profile": { "plan": "ultra", "subTier": "5x", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "developer-program",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "每月 40 美元 Google Cloud credits；30 个 Firebase Studio 工作区",
+      "note": "Ultra 5x 的 Developer Program 为每月 40 美元 Cloud credits。"
+    },
+    {
+      "id": "ultra-20x-gdp-matched",
+      "profile": { "plan": "ultra", "subTier": "20x", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "developer-program",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "每月 100 美元 Google Cloud credits；30 个 Firebase Studio 工作区",
+      "note": "Ultra 20x 的 Developer Program 为每月 100 美元 Cloud credits。"
+    },
+    {
+      "id": "ultra-20x-flow-matched",
+      "profile": { "plan": "ultra", "subTier": "20x", "region": "JP", "billing": "paid", "role": "owner" },
+      "benefitId": "flow",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "每月 25,000 Flow credits（另有每日 50）；4K 图像/视频放大；自定义 Flow Tools",
+      "note": "Flow 无地区限制，Ultra 20x 命中 25,000 credits 规则。"
+    },
+    {
+      "id": "plus-flow-matched",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "AU", "billing": "paid", "role": "owner" },
+      "benefitId": "flow",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "每月 200 Flow credits（另有每日 50）；最长 15 秒视频；自定义 Flow Tools",
+      "note": "同一权益在不同套餐的额度不同；Plus 命中 200 credits 规则。"
+    },
+    {
+      "id": "plus-gemini-app-matched",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "gemini-app",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "Gemini 4 Hydrogen；用量约为免费档的 2 倍",
+      "note": "同权益不同额度：Plus 为 Hydrogen、约 2 倍免费档用量。"
+    },
+    {
+      "id": "pro-gemini-app-matched",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "gemini-app",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "Gemini 4 Neon；用量约为免费档的 4 倍；含 Deep Research 扩展用量",
+      "note": "同权益不同额度：Pro 为 Neon、约 4 倍免费档用量。"
+    },
+    {
+      "id": "ultra-20x-gemini-app-matched",
+      "profile": { "plan": "ultra", "subTier": "20x", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "gemini-app",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "Gemini 4 Carbon + Neon；用量为 Pro 的 20 倍",
+      "note": "同权益不同额度：Ultra 20x 为 Pro 的 20 倍。"
+    },
+    {
+      "id": "pro-trial-youtube-lite-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "trial", "role": "owner" },
+      "benefitId": "youtube-lite",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "billing_mismatch",
+      "note": "YouTube Premium Lite 在 Pro 试用期内不生效，转为付费后才提供。"
+    },
+    {
+      "id": "pro-paid-youtube-lite-matched",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "youtube-lite",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "个人版；仅套餐管理员；不含 YouTube Music Premium",
+      "note": "付费 Pro 管理员命中 YouTube Premium Lite 规则。"
+    },
+    {
+      "id": "pro-family-youtube-lite-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "family" },
+      "benefitId": "youtube-lite",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "role_mismatch",
+      "note": "YouTube Premium Lite 只给套餐管理员，家庭组成员不共享。"
+    },
+    {
+      "id": "pro-family-colab-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "family" },
+      "benefitId": "colab",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "role_mismatch",
+      "note": "Colab 计算单元只给套餐管理员，家庭组成员不共享。"
+    },
+    {
+      "id": "pro-owner-colab-matched",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "colab",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "每月 200 个计算单元",
+      "note": "付费 Pro 管理员在美国命中 200 计算单元规则。"
+    },
+    {
+      "id": "pro-trial-colab-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "trial", "role": "owner" },
+      "benefitId": "colab",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "billing_mismatch",
+      "note": "Colab 不向 Google One 试用会员提供。"
+    },
+    {
+      "id": "plus-2tb-store-credit-matched",
+      "profile": { "plan": "plus", "subTier": "2tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "store-credit",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "部分 Google Store 购物 10% 返现",
+      "note": "Store 返现只随 Plus 2 TB 子档，且仅套餐管理员与付费会员。"
+    },
+    {
+      "id": "plus-400gb-store-credit-hidden",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "store-credit",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "variant_mismatch",
+      "note": "Plus 400 GB 子档没有 Store 返现，不能按套餐等级推断。"
+    },
+    {
+      "id": "plus-2tb-store-credit-trial-hidden",
+      "profile": { "plan": "plus", "subTier": "2tb", "region": "US", "billing": "trial", "role": "owner" },
+      "benefitId": "store-credit",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "billing_mismatch",
+      "note": "Store 返现不向试用会员提供。"
+    },
+    {
+      "id": "plus-2tb-store-credit-family-hidden",
+      "profile": { "plan": "plus", "subTier": "2tb", "region": "US", "billing": "paid", "role": "family" },
+      "benefitId": "store-credit",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "role_mismatch",
+      "note": "Store 返现仅管理员可用，家庭组成员不共享。"
+    },
+    {
+      "id": "pro-family-home-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "family" },
+      "benefitId": "home-premium",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "role_mismatch",
+      "note": "Google Home Premium 不共享给家庭组成员。"
+    },
+    {
+      "id": "pro-owner-home-needs",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "home-premium",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "extra_requirements",
+      "note": "Home Premium 需要 Home 应用与兼容设备，应用无法自动确认设备条件。"
+    },
+    {
+      "id": "pro-family-health-needs",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "family" },
+      "benefitId": "health-premium",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "extra_requirements",
+      "note": "Health Premium 可共享给家庭组，但需要 Pixel Watch/Fitbit 与 Health 应用，无法自动确认。"
+    },
+    {
+      "id": "us-finance-deep-search-matched",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "finance-deep-search",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "expectedLimitText": "Expanded",
+      "note": "Google 财经深度搜索只有美国地区限制，其他条件满足即可匹配。"
+    },
+    {
+      "id": "jp-finance-deep-search-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "JP", "billing": "paid", "role": "owner" },
+      "benefitId": "finance-deep-search",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "region_mismatch",
+      "note": "日本不在该权益的美国地区规则内。"
+    },
+    {
+      "id": "region-unknown-finance-needs",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": null, "billing": "paid", "role": "owner" },
+      "benefitId": "finance-deep-search",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "region_unknown",
+      "note": "地区不确定时不能默认美国，归入需确认。"
+    },
+    {
+      "id": "in-chrome-auto-browse-needs",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "IN", "billing": "paid", "role": "owner" },
+      "benefitId": "chrome-auto-browse",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "extra_requirements",
+      "note": "印度属于支持地区，但还需要 Chrome 144+、登录 Chrome 等无法自动确认的条件。"
+    },
+    {
+      "id": "jp-chrome-auto-browse-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "JP", "billing": "paid", "role": "owner" },
+      "benefitId": "chrome-auto-browse",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "region_mismatch",
+      "note": "Chrome 自动浏览只支持美国和印度，日本明确冲突。"
+    },
+    {
+      "id": "jp-ai-inbox-hidden",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "JP", "billing": "paid", "role": "owner" },
+      "benefitId": "ai-inbox",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "region_mismatch",
+      "note": "AI Inbox 仅美国提供。"
+    },
+    {
+      "id": "us-ai-inbox-needs",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "ai-inbox",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "extra_requirements",
+      "note": "美国满足地区条件，但还需要英语环境和 Workspace smart features。"
+    },
+    {
+      "id": "plus-ai-credits-needs",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "ai-credits",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "verify_unknown",
+      "note": "Plus 是否可购买 AI credits 存在来源冲突，规则标记 unknown。"
+    },
+    {
+      "id": "pro-pics-needs",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "google-pics",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "extra_requirements",
+      "note": "Pics 的德国排除等条件无法结构化，需确认。"
+    },
+    {
+      "id": "stale-source-storage-needs",
+      "profile": { "plan": "plus", "subTier": "400gb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "asOf": "2027-02-10",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "source_stale",
+      "note": "以 2027-02-10 为运行时日期，来源已核实 64 天，超过 30 天需复核，不能作为匹配依据。"
+    },
+    {
+      "id": "stale-source-region-conflict-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "JP", "billing": "paid", "role": "owner" },
+      "benefitId": "finance-deep-search",
+      "asOf": "2027-02-10",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "region_mismatch",
+      "note": "来源逾期不会让已明确冲突的地区规则重新变为候选。"
+    },
+    {
+      "id": "plan-unset-storage-hidden",
+      "profile": { "plan": null, "subTier": null, "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "storage",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "plan_unknown",
+      "note": "未设置套餐时应用不进入「我的权益」，不会默认任何套餐或容量；界面应引导先设置订阅。"
+    },
+    {
+      "id": "plan-mismatch-youtube-lite-hidden",
+      "profile": { "plan": "plus", "subTier": "2tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "youtube-lite",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "plan_mismatch",
+      "note": "YouTube Premium Lite 只随 Pro 提供，Plus 不继承。"
+    },
+    {
+      "id": "billing-unknown-youtube-lite-needs",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": null, "role": "owner" },
+      "benefitId": "youtube-lite",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "billing_unknown",
+      "note": "付费/试用不确定时，不能默认权益已生效。"
+    },
+    {
+      "id": "role-unknown-colab-needs",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": null },
+      "benefitId": "colab",
+      "expectedGroup": "needsConfirmation",
+      "expectedReasonCode": "role_unknown",
+      "note": "本人订阅或家庭成员不确定时，管理员专属权益归入需确认。"
+    },
+    {
+      "id": "family-sharing-owner-matched",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "owner" },
+      "benefitId": "family-sharing",
+      "expectedGroup": "matched",
+      "expectedReasonCode": "all_conditions_match",
+      "note": "家庭共享由套餐管理员开启，Pro 管理员满足条件。"
+    },
+    {
+      "id": "family-sharing-family-hidden",
+      "profile": { "plan": "pro", "subTier": "5tb", "region": "US", "billing": "paid", "role": "family" },
+      "benefitId": "family-sharing",
+      "expectedGroup": "hidden",
+      "expectedReasonCode": "role_mismatch",
+      "note": "家庭组成员不是套餐管理员，无法开启或管理家庭共享。"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "pro-benefits-navigator",
+  "productName": "Pro 权益导航",
+  "version": "0.1.0",
+  "private": true,
+  "description": "谷歌 AI 会员权益导航（第三方中文桌面导航，Windows）",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "start:sample": "node scripts/start-sample.cjs",
+    "test": "node --test",
+    "capture": "electron scripts/capture.cjs",
+    "capture:100": "node scripts/run-capture.cjs 100",
+    "capture:125": "node scripts/run-capture.cjs 125",
+    "capture:official": "node scripts/run-capture.cjs 125 official",
+    "check:keyboard": "electron scripts/capture.cjs --keyboard-only",
+    "verify": "npm test && npm run capture:100 && npm run capture:125 && npm run capture:official && npm run check:keyboard"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pro 权益导航</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div class="brand-text">
+          <h1>Pro 权益导航</h1>
+          <p>Google AI 会员权益 · 中文桌面导航</p>
+        </div>
+      </div>
+
+      <nav class="view-switch" aria-label="权益视图切换">
+        <button id="tab-mine" class="view-tab" type="button" data-view="mine" aria-pressed="false">我的权益</button>
+        <button id="tab-all" class="view-tab" type="button" data-view="all" aria-pressed="true">全部权益</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="profile-button" class="profile-button" type="button" aria-haspopup="dialog">
+          <span id="profile-dot" class="profile-dot" aria-hidden="true"></span>
+          <span id="profile-label">未设置订阅</span>
+          <span id="profile-edit" class="profile-edit">设置</span>
+        </button>
+        <button id="renewal-button" class="icon-button icon-button--bell" type="button" aria-haspopup="dialog" aria-label="续费提醒设置" title="续费提醒">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0-6 6v4l-1.6 2.4a1 1 0 0 0 .8 1.6h13.6a1 1 0 0 0 .8-1.6L18 13V9a6 6 0 0 0-6-6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+            <path d="M9.5 20a2.6 2.6 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <span id="renewal-dot" class="renewal-dot" aria-hidden="true" hidden></span>
+        </button>
+        <button id="about-button" class="icon-button" type="button" aria-label="关于本应用" title="关于本应用">i</button>
+      </div>
+    </header>
+
+    <div id="banner-slot" class="banner-slot"></div>
+
+    <section class="toolbar" aria-label="搜索与筛选">
+      <div class="search-field">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <line x1="16.4" y1="16.4" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="搜索权益名称、别名或场景，例如：视频、Gemini、存储"
+          aria-label="搜索权益"
+        />
+        <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+      </div>
+      <label class="select-field">
+        <span class="sr-only">按场景分类筛选</span>
+        <select id="category-select" aria-label="按场景分类筛选">
+          <option value="all">全部分类</option>
+        </select>
+      </label>
+      <label id="plan-filter-wrap" class="select-field">
+        <span class="sr-only">临时按套餐筛选</span>
+        <select id="plan-filter" aria-label="临时按套餐筛选">
+          <option value="all">全部套餐（临时筛选）</option>
+          <option value="plus">仅看 Plus</option>
+          <option value="pro">仅看 Pro</option>
+          <option value="ultra">仅看 Ultra</option>
+        </select>
+      </label>
+      <button id="clear-filters" class="btn btn-quiet" type="button" hidden>清除筛选</button>
+      <span id="sort-purpose" class="sort-purpose" hidden></span>
+    </section>
+
+    <main id="main" class="content" tabindex="-1"></main>
+
+    <footer class="statusbar">
+      <span id="data-meta">正在读取权益数据…</span>
+      <span class="kbd-hint"><kbd>Enter</kbd> 打开详情 · <kbd>Esc</kbd> 返回 · <kbd>Ctrl K</kbd> 搜索</span>
+    </footer>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../shared/url-policy.js"></script>
+  <script src="../shared/condition-splits.js"></script>
+  <script src="../shared/eligibility.js"></script>
+  <script src="../shared/renewal.js"></script>
+  <script src="../shared/restrictions.js"></script>
+  <script src="../shared/site-map.js"></script>
+  <script src="../shared/regions.js"></script>
+  <script src="../shared/recommend.js"></script>
+  <script src="../shared/site-groups.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

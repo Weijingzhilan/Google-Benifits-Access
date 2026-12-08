@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "ui-sample-2026-12-08",
+  "sample": true,
+  "benefits": [
+    {
+      "id": "gemini-app",
+      "name": "Gemini 应用",
+      "oneLiner": "在网页与桌面端和 Gemini 对话、分析文件并生成内容。",
+      "description": "样例条目：Gemini 是 Google 的对话式 AI 助手，可用于问答、写作、总结、图片理解和代码辅助。不同套餐的可用模型与额度不同，具体以应用内提示为准。",
+      "firstStep": "打开 gemini.google.com，在输入框提出第一个问题；需要分析文件时直接上传受支持的文件。",
+      "category": "聊天与模型",
+      "keywords": ["Gemini", "聊天", "模型", "对话", "写作", "文件分析"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/13275786",
+          "label": "Gemini 套餐与用量说明（样例）",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "url": "https://one.google.com/about/plans",
+          "label": "Google One 套餐对照（样例）",
+          "verifiedAt": "2026-11-28"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "plus",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "每日有限使用额度，具体以应用内提示为准"
+        },
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "更高使用额度，可用更多 Gemini 模型"
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "最高使用额度，优先访问新模型"
+        }
+      ]
+    },
+    {
+      "id": "gemini-deep-research",
+      "name": "Gemini 深度研究",
+      "oneLiner": "让 Gemini 自动检索、交叉核对并生成带来源的研究报告。",
+      "description": "样例条目：深度研究会规划检索步骤、阅读多个来源并整理成报告，适合调研类任务。任务次数受套餐额度限制。",
+      "firstStep": "在 Gemini 输入框中启用 Deep Research，输入一个具体研究主题并等待报告生成。",
+      "category": "聊天与模型",
+      "keywords": ["深度研究", "Deep Research", "调研", "报告", "检索"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/13275786",
+          "label": "Gemini 套餐与用量说明（样例）",
+          "verifiedAt": "2026-12-02"
+        },
+        {
+          "url": "https://gemini.google.com/app",
+          "label": "Gemini 应用内说明（样例）",
+          "verifiedAt": "2026-11-25"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "每日研究任务次数有限"
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "更高的研究任务额度"
+        }
+      ]
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "oneLiner": "把资料整理成可问答、可生成音频概览的个人研究笔记本。",
+      "description": "样例条目：NotebookLM 可根据你上传的资料回答问题并生成摘要。不同套餐的笔记本数量与音频概览额度不同。",
+      "firstStep": "打开 NotebookLM，新建笔记本并上传 PDF、网页或文本资料，然后开始提问。",
+      "category": "笔记与研究",
+      "keywords": ["NotebookLM", "笔记", "音频概览", "资料整理", "摘要"],
+      "entryUrl": "https://notebooklm.google.com/",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/notebooklm/answer/16213268",
+          "label": "NotebookLM 帮助中心（样例）",
+          "verifiedAt": "2026-11-30"
+        },
+        {
+          "url": "https://notebooklm.google.com/",
+          "label": "NotebookLM 应用页（样例）",
+          "verifiedAt": "2026-12-01"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "plus",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "最多 100 个笔记本"
+        },
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "最多 500 个笔记本"
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "最多 500 个笔记本，含更高音频概览额度"
+        }
+      ]
+    },
+    {
+      "id": "gmail-help-me-write",
+      "name": "Gmail 写作辅助",
+      "oneLiner": "在 Gmail 中撰写、润色和调整邮件语气。",
+      "description": "样例条目：Gmail 内置的写作辅助可生成或改写邮件正文。功能可用性与界面入口可能随版本调整。",
+      "firstStep": "在 Gmail 点击写信，输入主题或几句话，再使用写作辅助生成或润色正文。",
+      "category": "办公与写作",
+      "keywords": ["Gmail", "邮件", "写作", "润色", "语气"],
+      "entryUrl": "https://mail.google.com/mail/u/0/",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/mail/answer/13951866",
+          "label": "Gmail 写作辅助说明（样例）",
+          "verifiedAt": "2026-11-20"
+        }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0], "limitText": null },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0], "limitText": null },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0], "limitText": null }
+      ]
+    },
+    {
+      "id": "docs-gemini",
+      "name": "Google 文档中的 Gemini",
+      "oneLiner": "在 Google 文档里起草、改写和总结内容。",
+      "description": "样例条目：文档中的 Gemini 侧边栏可协助写作与总结。样本中 Pro 的可用性已核实，Plus 的可用性仍待官方核实。",
+      "firstStep": "打开 Google 文档，点击右上角 Gemini 图标，输入写作或总结指令。",
+      "category": "办公与写作",
+      "keywords": ["Docs", "文档", "写作", "总结", "Gemini"],
+      "entryUrl": "https://docs.google.com/",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/docs/answer/13952156",
+          "label": "Google 文档 Gemini 说明（样例）",
+          "verifiedAt": "2026-11-22"
+        }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "unknown", "sourceIndexes": [0], "limitText": null },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0], "limitText": null },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0], "limitText": null }
+      ]
+    },
+    {
+      "id": "drive-storage",
+      "name": "Google Drive 存储额度",
+      "oneLiner": "跨 Drive、Gmail 和 Google 相册共享的云端存储空间。",
+      "description": "样例条目：套餐包含不同容量的云端存储，由 Drive、Gmail 与相册共用。部分地区可能提供额外额度或限制，以官方页面为准。",
+      "firstStep": "打开 Google Drive，在左下角查看当前存储占用，或前往 Google One 管理存储方案。",
+      "category": "存储与相册",
+      "keywords": ["Drive", "存储", "云盘", "容量", "Google One"],
+      "entryUrl": "https://drive.google.com/",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://one.google.com/about/plans",
+          "label": "Google One 套餐对照（样例）",
+          "verifiedAt": "2026-11-28"
+        },
+        {
+          "url": "https://support.google.com/googleone/answer/2819557",
+          "label": "Google One 存储共享说明（样例）",
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "plus",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "200 GB 云端存储"
+        },
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": "2 TB 云端存储"
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "regions": ["US", "BR"],
+          "limitText": "30 TB 云端存储（样例中仅标记部分地区）"
+        }
+      ]
+    },
+    {
+      "id": "photos-ai",
+      "name": "Google 相册 AI 工具",
+      "oneLiner": "用 AI 修图、搜索照片并生成回忆集。",
+      "description": "样例条目：相册中的 AI 编辑与搜索功能面向付费订阅者。样例规则要求付费订阅，试用状态不作为匹配依据。",
+      "firstStep": "打开 Google 相册，选择一张照片，尝试「魔法编辑」或使用自然语言搜索照片。",
+      "category": "存储与相册",
+      "keywords": ["相册", "照片", "修图", "回忆", "搜索"],
+      "entryUrl": "https://photos.google.com/",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/photos/answer/14166184",
+          "label": "Google 相册 AI 功能说明（样例）",
+          "verifiedAt": "2026-11-18"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "plus",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0],
+          "billing": ["paid"],
+          "limitText": null
+        },
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0],
+          "billing": ["paid"],
+          "limitText": null
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0],
+          "billing": ["paid"],
+          "limitText": null
+        }
+      ]
+    },
+    {
+      "id": "meet-gemini",
+      "name": "Google Meet 会议 AI 功能",
+      "oneLiner": "在视频会议中生成字幕、翻译与会后记录。",
+      "description": "样例条目：Meet 的 AI 会议功能面向部分套餐与地区。样例把地区标记为美国、加拿大，地区未填写时只能进入「需确认」。",
+      "firstStep": "在 Meet 会议中打开「更多」菜单，查看是否有录制、翻译或会议记录入口。",
+      "category": "会议与日程",
+      "keywords": ["Meet", "会议", "字幕", "翻译", "录制", "纪要"],
+      "entryUrl": "https://meet.google.com/",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/meet/answer/14700731",
+          "label": "Google Meet AI 功能说明（样例）",
+          "verifiedAt": "2026-11-15"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0],
+          "regions": ["US", "CA"],
+          "limitText": null
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0],
+          "regions": ["US", "CA"],
+          "limitText": null
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "Google Flow 视频创作",
+      "oneLiner": "用 AI 生成镜头、组织故事板并制作短视频。",
+      "description": "样例条目：Flow 面向 Pro 与 Ultra 订阅者，家庭成员需由主账号开通。样例中 Pro 规则只标记「本人订阅」，Ultra 规则包含家庭成员。",
+      "firstStep": "打开 Flow 官方说明确认资格，再从 Gemini 应用或官方入口进入创作界面。",
+      "category": "图像与视频创作",
+      "keywords": ["Flow", "视频", "Veo", "故事板", "镜头"],
+      "entryUrl": "https://support.google.com/gemini/answer/16352869",
+      "entryType": "confirm",
+      "sources": [
+        {
+          "url": "https://support.google.com/gemini/answer/16352869",
+          "label": "Flow 帮助说明（样例）",
+          "verifiedAt": "2026-11-26"
+        },
+        {
+          "url": "https://one.google.com/about/plans",
+          "label": "Google One 套餐对照（样例）",
+          "verifiedAt": "2026-11-28"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "roles": ["owner"],
+          "limitText": "每月有限生成额度",
+          "extraRequirements": "家庭组成员需由主账号在当前地区开通"
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "roles": ["owner", "family"],
+          "limitText": "更高的每月生成额度"
+        }
+      ]
+    },
+    {
+      "id": "ai-credits",
+      "name": "AI credits 额度",
+      "oneLiner": "部分套餐附带的 AI credits，用于指定 AI 功能的额外使用。",
+      "description": "样例条目：AI credits 的额度与适用子档不同。样例中子档未填写时进入「需确认」，填写后按子档匹配。",
+      "firstStep": "在 Google One 或 Gemini 相关页面查看当前套餐附带的 AI credits 余额与适用范围。",
+      "category": "开发与 AI 工具",
+      "keywords": ["AI credits", "额度", "积分", "子档"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/googleone/answer/16289956",
+          "label": "AI credits 说明（样例）",
+          "verifiedAt": "2026-11-27"
+        },
+        {
+          "url": "https://one.google.com/about/plans",
+          "label": "Google One 套餐对照（样例）",
+          "verifiedAt": "2026-11-28"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "variants": ["pro"],
+          "limitText": "每月 1,000 AI credits"
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "variants": ["ultra"],
+          "limitText": "每月 10,000 AI credits"
+        }
+      ]
+    },
+    {
+      "id": "code-assist",
+      "name": "Gemini Code Assist",
+      "oneLiner": "在 IDE 中获得代码补全、解释与生成建议。",
+      "description": "样例条目：Code Assist 的订阅权益需要绑定 Google Cloud 项目并启用 API，属于无法仅凭订阅资料自动判断的条件。",
+      "firstStep": "打开 Code Assist 官方文档，绑定 Google Cloud 项目并按说明在 IDE 中启用。",
+      "category": "开发与 AI 工具",
+      "keywords": ["Code Assist", "编程", "IDE", "代码补全", "Cloud"],
+      "entryUrl": "https://cloud.google.com/gemini/docs/codeassist/overview",
+      "entryType": "confirm",
+      "sources": [
+        {
+          "url": "https://cloud.google.com/gemini/docs/codeassist/overview",
+          "label": "Gemini Code Assist 文档（样例）",
+          "verifiedAt": "2026-11-24"
+        },
+        {
+          "url": "https://support.google.com/googleone/answer/16289956",
+          "label": "AI credits 说明（样例）",
+          "verifiedAt": "2026-11-27"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "limitText": null,
+          "extraRequirements": "需绑定 Google Cloud 项目并在 IDE 中启用 Gemini Code Assist"
+        }
+      ]
+    },
+    {
+      "id": "google-one-benefits",
+      "name": "Google One 会员福利",
+      "oneLiner": "查看套餐附带的合作方优惠与会员权益。",
+      "description": "样例条目：Google One 会员页会不定期提供合作方优惠。福利内容与地区相关，样例不承诺具体项目。",
+      "firstStep": "打开 Google One 福利页，按地区查看当前可领取的项目与有效期。",
+      "category": "附赠与生态",
+      "keywords": ["Google One", "会员福利", "优惠", "领取"],
+      "entryUrl": "https://one.google.com/benefits",
+      "entryType": "claim",
+      "sources": [
+        {
+          "url": "https://one.google.com/benefits",
+          "label": "Google One 福利页（样例）",
+          "verifiedAt": "2026-11-28"
+        },
+        {
+          "url": "https://support.google.com/googleone/answer/2819557",
+          "label": "Google One 会员说明（样例）",
+          "verifiedAt": "2026-11-29"
+        }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null }
+      ]
+    },
+    {
+      "id": "gemini-student-offer",
+      "name": "Gemini 学生试用（样例）",
+      "oneLiner": "面向符合条件学生的 AI 计划试用入口，需身份核验。",
+      "description": "样例条目：用于演示「来源超过 30 天未复核」与「需人工确认」两种状态。该样例不代表真实优惠仍然有效。",
+      "firstStep": "打开 Google One 学生资格页面，核对学生身份与所在地区的当前政策。",
+      "category": "聊天与模型",
+      "keywords": ["学生", "试用", "优惠", "教育"],
+      "entryUrl": "https://one.google.com/about/plans",
+      "entryType": "confirm",
+      "sources": [
+        {
+          "url": "https://one.google.com/about/plans",
+          "label": "学生优惠页面（样例，待复核）",
+          "verifiedAt": "2026-10-01"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0],
+          "billing": ["trial"],
+          "roles": ["owner"],
+          "limitText": null,
+          "extraRequirements": "需通过 Google 学生身份验证"
+        }
+      ]
+    },
+    {
+      "id": "google-one-family",
+      "name": "Google One 家庭共享",
+      "oneLiner": "与家人共享存储空间和部分会员福利。",
+      "description": "样例条目：家庭共享需要主账号邀请成员，成员可使用共享存储。具体可共享范围以官方页面为准。",
+      "firstStep": "在 Google One 中选择「与家庭共享」，添加家庭成员并确认共享范围。",
+      "category": "附赠与生态",
+      "keywords": ["家庭", "共享", "成员", "存储"],
+      "entryUrl": "https://one.google.com/",
+      "entryType": "open",
+      "sources": [
+        {
+          "url": "https://support.google.com/googleone/answer/2819557",
+          "label": "Google One 家庭共享说明（样例）",
+          "verifiedAt": "2026-11-29"
+        },
+        {
+          "url": "https://one.google.com/about/plans",
+          "label": "Google One 套餐对照（样例）",
+          "verifiedAt": "2026-11-28"
+        }
+      ],
+      "offers": [
+        {
+          "plan": "plus",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "roles": ["owner", "family"],
+          "limitText": "最多可与 5 位家庭成员共享存储"
+        },
+        {
+          "plan": "pro",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "roles": ["owner", "family"],
+          "limitText": "最多可与 5 位家庭成员共享存储"
+        },
+        {
+          "plan": "ultra",
+          "verifyStatus": "confirmed",
+          "sourceIndexes": [0, 1],
+          "roles": ["owner", "family"],
+          "limitText": "最多可与 5 位家庭成员共享存储"
+        }
+      ]
+    }
+  ]
+}

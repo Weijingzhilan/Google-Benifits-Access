@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026.12.08",
+  "benefits": [
+    {
+      "id": "gemini-app",
+      "name": "Gemini 应用与高级模型",
+      "oneLiner": "在 Gemini 网页和手机应用中使用 Google AI 套餐专属模型与更高用量。",
+      "description": "Google AI Plus、Pro、Ultra 分别解锁 Gemini 4 Hydrogen、Neon、Carbon 等模型，并按套餐提供更高的计算用量、更大的文件上传额度和 Deep Research 等扩展能力。用量按提示复杂度、功能和对话长度计算，每 5 小时刷新，达到每周上限后停止；Pro 和 Ultra 可另行购买 AI credits 延续使用。",
+      "firstStep": "打开 gemini.google.com，用订阅套餐所用的 Google 账号登录后开始对话。",
+      "category": "聊天与模型",
+      "keywords": ["Gemini", "双子座", "AI 助手", "聊天机器人", "大模型", "Gemini 4 Hydrogen", "Gemini 4 Neon", "Gemini 4 Carbon", "Deep Research", "深度研究"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Google AI Plus/Pro/Ultra 功能对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐与云存储总览", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "limitText": "Gemini 4 Hydrogen；用量约为免费档的 2 倍" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "limitText": "Gemini 4 Neon；用量约为免费档的 4 倍；含 Deep Research 扩展用量" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["5x"], "limitText": "Gemini 4 Carbon + Neon；用量为 Pro 的 5 倍" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["20x"], "limitText": "Gemini 4 Carbon + Neon；用量为 Pro 的 20 倍" }
+      ]
+    },
+    {
+      "id": "gemini-context-1m",
+      "name": "100 万 token 长上下文",
+      "oneLiner": "在 Gemini 中一次处理更长的文档、代码和对话记录。",
+      "description": "Google AI Pro 和 Ultra 的 Gemini 应用提供 100 万 token 的扩展上下文窗口；Plus 与免费档没有该扩展窗口。上下文窗口与每日用量是两回事，长文档仍会消耗套餐用量。",
+      "firstStep": "在 Gemini 中新建对话并上传长文档或粘贴长文本，详情页会显示当前可用模型与上下文能力。",
+      "category": "聊天与模型",
+      "keywords": ["长上下文", "context window", "100 万 token", "长文档", "Gemini 上下文"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：套餐功能对照表", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐对照", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": "100 万 token" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": "100 万 token" }
+      ]
+    },
+    {
+      "id": "gemini-media",
+      "name": "Gemini 图像、视频与音乐生成",
+      "oneLiner": "在 Gemini 中使用 Nano Banana、Omni Flash 和 Lyria 生成图片、视频与音乐。",
+      "description": "Plus 起可使用 Nano Banana Pro 图像生成与编辑、Gemini Omni Flash 视频生成以及 Lyria 3.5 音乐生成，并按套餐获得更多生成额度。Ultra 提供更高额度；具体可用模型和地区会随官方更新变化。",
+      "firstStep": "在 Gemini 输入框选择图片、视频或音乐创作入口，按提示输入描述并生成。",
+      "category": "图像与视频创作",
+      "keywords": ["Nano Banana", "Omni Flash", "Lyria", "文生图", "文生视频", "AI 音乐", "图像编辑", "Gemini 生图"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：创作功能与额度对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "limitText": "Nano Banana Pro 图像生成；Omni Flash 视频生成（有限）；Lyria 3.5 音乐生成（有限）" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "limitText": "Nano Banana Pro 图像生成（扩展）；Omni Flash 视频生成（扩展）；Lyria 3.5 音乐生成（扩展）" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["5x"], "limitText": "Nano Banana Pro、Omni Flash、Lyria 3.5 均为更高额度" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["20x"], "limitText": "Nano Banana Pro、Omni Flash、Lyria 3.5 均为最高额度" }
+      ]
+    },
+    {
+      "id": "gemini-priority",
+      "name": "新功能优先体验",
+      "oneLiner": "Google AI 付费会员可优先获得 Gemini 新功能与实验能力。",
+      "description": "Gemini 套餐对照表将「Priority access to new features」列为 Plus、Pro、Ultra 均包含；免费档不包含。具体功能和上线时间仍以 Google 官方发布为准。",
+      "firstStep": "登录 Gemini 后在设置或发布说明中查看当前账号可用的新功能。",
+      "category": "聊天与模型",
+      "keywords": ["优先体验", "新功能", "实验功能", "early access", "Gemini 更新"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：套餐功能对照表", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null }
+      ]
+    },
+    {
+      "id": "gemini-tasks",
+      "name": "Tasks in Gemini 更多额度",
+      "oneLiner": "把多步骤任务交给 Gemini 在后台计划、浏览并执行。",
+      "description": "Google AI 套餐为 Tasks in Gemini 提供比免费档更多的额度，Plus 为 More、Pro 为 Expanded、Ultra 为 Higher/Highest。Tasks 需要使用 Gemini 网页、Mac 应用或手机应用，并开启 History；在 EEA、尼日利亚、瑞士和英国不可用。地区排除无法写入结构化 regions 字段，因此该条件以文字说明，匹配时可能显示为需确认。",
+      "firstStep": "在 Gemini 中开启 History，然后新建任务并描述目标与完成时间。",
+      "category": "办公与写作",
+      "keywords": ["Tasks", "任务", "自动化", "后台任务", "Gemini 任务", "日程"],
+      "entryUrl": "https://gemini.google.com/app",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0], "limitText": "More（多于免费档）", "extraRequirements": "Tasks 在 EEA、尼日利亚、瑞士和英国不可用；需开启 History，仅 Gemini 网页、Mac 应用和手机应用支持" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [1], "limitText": "Expanded", "extraRequirements": "Tasks 在 EEA、尼日利亚、瑞士和英国不可用；需开启 History，仅 Gemini 网页、Mac 应用和手机应用支持" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2], "variants": ["5x"], "limitText": "Higher", "extraRequirements": "Tasks 在欧盟、冰岛、列支敦士登、尼日利亚、挪威、瑞士和英国不可用；需开启 History" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2], "variants": ["20x"], "limitText": "Highest", "extraRequirements": "Tasks 在欧盟、冰岛、列支敦士登、尼日利亚、挪威、瑞士和英国不可用；需开启 History" }
+      ]
+    },
+    {
+      "id": "ai-credits",
+      "name": "AI credits 加购额度",
+      "oneLiner": "在套餐用量用完后按量购买 AI credits，继续使用 Gemini、Flow 和 Antigravity。",
+      "description": "Pro 和 Ultra 可在支持地区（日本除外）购买 AI credits，用于 Gemini、Google Flow、Google Antigravity 等支持的产品；credits 可与家庭组共享，但只有套餐管理员能购买或变更订阅。Plus 是否可购买存在来源冲突：Plus 帮助页称不可购买，Flow 帮助页称 Plus 也可购买（日本除外），因此 Plus 规则标为未知，需以购买页为准。",
+      "firstStep": "打开 one.google.com/ai/credits，登录后查看当前套餐是否显示购买入口。",
+      "category": "附赠与生态",
+      "keywords": ["AI credits", "AI 额度", "加购", "额外用量", "Gemini credits", "Flow credits"],
+      "entryUrl": "https://one.google.com/ai/credits",
+      "entryType": "claim",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/flow/answer/16526234", "label": "Google Flow 帮助：管理 Flow credits", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "unknown", "sourceIndexes": [0, 2], "limitText": null, "extraRequirements": "Plus 帮助页称不可购买，Flow 帮助页称 Plus 可购买（日本除外）；来源冲突，需在购买页确认 Plus 是否显示 AI credits 入口" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [1, 2], "limitText": null, "extraRequirements": "按购买的 credits 数量使用；日本除外；仅套餐管理员可购买或变更订阅；credits 可与家庭组共享" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [1, 2], "limitText": null, "extraRequirements": "按购买的 credits 数量使用；日本除外；仅套餐管理员可购买或变更订阅；credits 可与家庭组共享" }
+      ]
+    },
+    {
+      "id": "gmail-gemini",
+      "name": "Gmail 中的 Gemini 写作与校对",
+      "oneLiner": "在 Gmail 中直接使用 Gemini 润色邮件、生成草稿和校对内容。",
+      "description": "Plus、Pro、Ultra 均可在 Gmail 中使用 Gemini 写作与 Proofread 校对能力。Gemini 功能的语言可用范围有限，部分高级 Gmail 能力仅在美国提供，单独列在「Gmail AI Overview 与 Gmail Live」条目。",
+      "firstStep": "打开 Gmail，在写邮件窗口中点击 Gemini 图标并选择「帮我写」或「校对」。",
+      "category": "办公与写作",
+      "keywords": ["Gmail", "谷歌邮箱", "邮件", "Proofread", "校对", "帮我写", "Gemini in Gmail"],
+      "entryUrl": "https://mail.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Gmail 功能对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "limitText": null },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "limitText": null }
+      ]
+    },
+    {
+      "id": "gmail-ai-overview",
+      "name": "Gmail AI Overview 与 Gmail Live",
+      "oneLiner": "用自然语言询问收件箱，或直接说话让 Gemini 搜索邮件并起草内容。",
+      "description": "Plus、Pro、Ultra 在美国可用 Gmail 收件箱 AI Overview；Gmail Live 支持用语音搜索收件箱，Plus 起提供，但仅限美国 iOS 和 Android。两项功能都需要登录 Gmail 并启用相关智能功能。",
+      "firstStep": "在美国区账号的 Gmail 手机应用中点击 Gemini 入口，选择询问收件箱或 Gmail Live。",
+      "category": "办公与写作",
+      "keywords": ["Gmail Live", "AI Overview", "收件箱", "语音搜索邮件", "Gmail 语音", "邮件摘要"],
+      "entryUrl": "https://mail.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Gmail 功能对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（Gmail Live/AI Overview）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "regions": ["US"], "limitText": null, "extraRequirements": "Gmail Live 仅美国 iOS/Android；需启用相关智能功能" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "regions": ["US"], "limitText": null, "extraRequirements": "Gmail Live 仅美国 iOS/Android；需启用相关智能功能" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "regions": ["US"], "limitText": null, "extraRequirements": "Gmail Live 仅美国 iOS/Android；需启用相关智能功能" }
+      ]
+    },
+    {
+      "id": "ai-inbox",
+      "name": "Gmail AI Inbox 智能收件箱",
+      "oneLiner": "自动汇总待办和重点邮件，生成每日收件箱简报。",
+      "description": "AI Inbox 会从邮件中提取待办事项并按主题汇总更新，Plus、Pro、Ultra 均可用。该功能目前仅在美国、英语环境提供，需要开启 Workspace smart features；首批内容生成可能需要数小时至 7 天。",
+      "firstStep": "在 Gmail 中开启 Workspace 智能功能，然后打开 AI Inbox 查看建议待办与主题。",
+      "category": "办公与写作",
+      "keywords": ["AI Inbox", "智能收件箱", "邮件待办", "收件箱简报", "Gmail 汇总"],
+      "entryUrl": "https://mail.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（AI Inbox）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、英语；需开启 Workspace smart features" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、英语；需开启 Workspace smart features" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、英语；需开启 Workspace smart features" }
+      ]
+    },
+    {
+      "id": "docs-gemini",
+      "name": "Docs、Sheets、Slides、Drive 与 Vids 中的 Gemini",
+      "oneLiner": "在 Google 文档、表格、幻灯片、云端硬盘和 Vids 中直接写作、分析和生成视频。",
+      "description": "Pro 和 Ultra 可在 Docs、Sheets、Slides、Drive 中使用 Gemini 起草、润色、分析和可视化，并在 Google Vids 中生成视频素材；Plus 的办公套件权益主要限于 Gmail。具体功能与语言可用范围会随产品更新。",
+      "firstStep": "打开 Docs、Sheets、Slides、Drive 或 Vids，点击侧边栏的 Gemini 图标开始使用。",
+      "category": "办公与写作",
+      "keywords": ["Google Docs", "Google Sheets", "Google Slides", "Google Drive", "Vids", "文档", "表格", "幻灯片", "云端硬盘", "Gemini in Workspace"],
+      "entryUrl": "https://docs.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：办公套件功能对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "limitText": "Docs、Sheets、Slides、Drive 与 Vids 中的 Gemini；Plus 不含 Docs 等套件权益" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "limitText": "Docs、Sheets、Slides、Drive 与 Vids 中的 Gemini；额度更高" }
+      ]
+    },
+    {
+      "id": "keep-live",
+      "name": "Keep Live 语音笔记",
+      "oneLiner": "用语音在 Google Keep 中快速记录、整理笔记。",
+      "description": "Keep Live 让 Pro 和 Ultra 用户通过语音与 Keep 交互，创建和整理笔记。该功能目前仅在美国的 iOS 上提供，Plus 不包含。",
+      "firstStep": "在美国区 iOS 设备上打开 Google Keep，使用语音入口开始记录。",
+      "category": "笔记与研究",
+      "keywords": ["Keep", "Google Keep", "Keep Live", "语音笔记", "笔记"],
+      "entryUrl": "https://keep.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Keep Live 对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、iOS" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、iOS" }
+      ]
+    },
+    {
+      "id": "meet-notes",
+      "name": "Google Meet 会议笔记",
+      "oneLiner": "让 Gemini 在 Meet 会议中自动记笔记并整理要点。",
+      "description": "Pro 和 Ultra 可在 Google Meet 中使用「Take notes for me」，由 Gemini 记录会议并生成笔记。该功能仅在部分国家/地区提供，官方未给出完整名单，具体以 Meet 界面是否显示为准。",
+      "firstStep": "在 Google Meet 会议中打开「Take notes for me」并选择记录方式。",
+      "category": "会议与日程",
+      "keywords": ["Google Meet", "会议笔记", "Take notes for me", "自动纪要", "会议记录"],
+      "entryUrl": "https://meet.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Meet 功能对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null, "extraRequirements": "仅在部分国家/地区提供，官方未列完整名单" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "limitText": null, "extraRequirements": "仅在部分国家/地区提供，官方未列完整名单" }
+      ]
+    },
+    {
+      "id": "meet-calendar-premium",
+      "name": "Meet 与 Calendar 高级功能（Plus 2 TB）",
+      "oneLiner": "获得更长会议、降噪、会议录制和日历预约排期等高级功能。",
+      "description": "Google AI Plus 2 TB 子档在 400 GB 子档基础上增加 Google Meet 与 Google Calendar 高级功能：更长通话、噪音消除、会议录制，以及日历预约与自动提醒。400 GB 子档不包含这些功能。",
+      "firstStep": "在 Google Meet 或 Calendar 中打开设置，查看当前套餐是否显示录制、降噪或预约排期入口。",
+      "category": "会议与日程",
+      "keywords": ["Google Meet", "Google Calendar", "会议录制", "降噪", "预约排期", "Plus 2TB"],
+      "entryUrl": "https://meet.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（2 TB 子档）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐对照（2 TB 附加权益）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "variants": ["2tb"], "limitText": "更长会议、降噪、会议录制、日历预约与提醒" }
+      ]
+    },
+    {
+      "id": "gemini-notebook",
+      "name": "Gemini Notebook 研究助理",
+      "oneLiner": "把资料整理成可对话、可生成音频概览和报告的研究笔记本。",
+      "description": "Gemini Notebook（原 NotebookLM）在 Plus、Pro、Ultra 中提供不同上限：Plus 最多 200 个笔记本、每个 100 个来源；Pro 500 个、每个 300 个；Ultra 5x 每个 500 个、Ultra 20x 每个 600 个。Pro 和 Ultra 还可移除生成内容的可见水印，但印度、韩国、越南会自动保留水印。",
+      "firstStep": "打开 notebook.google.com，新建笔记本并上传资料后开始提问或生成 Audio Overview。",
+      "category": "笔记与研究",
+      "keywords": ["Gemini Notebook", "NotebookLM", "笔记本", "研究助理", "Audio Overview", "音频概览", "资料整理"],
+      "entryUrl": "https://notebook.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/gemininotebook/answer/16213268", "label": "Gemini Notebook 帮助：套餐与用量上限", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "limitText": "200 个笔记本；每个笔记本 100 个来源" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "limitText": "500 个笔记本；每个笔记本 300 个来源；可移除可见水印" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["5x"], "limitText": "500 个笔记本；每个笔记本 500 个来源；可移除可见水印" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["20x"], "limitText": "500 个笔记本；每个笔记本 600 个来源；可移除可见水印" }
+      ]
+    },
+    {
+      "id": "flow",
+      "name": "Google Flow AI 影视创作",
+      "oneLiner": "用文本、图片和视频素材生成、扩展与编辑 AI 视频和图像。",
+      "description": "Plus、Pro、Ultra 均可使用 Google Flow，并按套餐获得每月 Flow credits：Plus 200、Pro 1,000、Ultra 5x 10,000、Ultra 20x 25,000；所有用户另有每日 50 credits。Ultra 支持 4K 图像与视频放大；Plus 起可生成最长 15 秒视频并使用自定义 Flow Tools。",
+      "firstStep": "打开 flow.google.com，登录后用文本或素材创建项目并生成镜头。",
+      "category": "图像与视频创作",
+      "keywords": ["Google Flow", "Flow", "AI 视频", "文生视频", "Omni Flash", "影视创作", "4K 放大", "Flow credits"],
+      "entryUrl": "https://flow.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Flow 功能与额度对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/flow/answer/16526234", "label": "Google Flow 帮助：管理 Flow credits", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2, 3], "limitText": "每月 200 Flow credits（另有每日 50）；最长 15 秒视频；自定义 Flow Tools" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2, 4], "limitText": "每月 1,000 Flow credits（另有每日 50）；最长 15 秒视频；自定义 Flow Tools" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2, 5], "variants": ["5x"], "limitText": "每月 10,000 Flow credits（另有每日 50）；4K 图像/视频放大；自定义 Flow Tools" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2, 5], "variants": ["20x"], "limitText": "每月 25,000 Flow credits（另有每日 50）；4K 图像/视频放大；自定义 Flow Tools" }
+      ]
+    },
+    {
+      "id": "flow-music",
+      "name": "Google Flow Music 音乐创作",
+      "oneLiner": "用生成式 AI 创作歌曲、音乐视频并继续编辑。",
+      "description": "Plus 获得 Flow Music Starter 方案（每月 3,000 credits，约 600 首歌），Pro 获得 Plus 方案（每月 10,000 credits，约 2,000 首歌），Ultra 获得 Member 方案（每月 30,000 credits，约 6,000 首歌）。Flow Music credits 与 Google AI credits 分开计算，可另行购买。",
+      "firstStep": "打开 Flow Music 官方入口（flowmusic.app），用 Google 账号登录并同意条款后开始创作。",
+      "category": "图像与视频创作",
+      "keywords": ["Flow Music", "Google Flow Music", "AI 音乐", "作曲", "Lyria", "音乐视频", "歌曲生成"],
+      "entryUrl": "https://support.google.com/googleone/answer/16882689",
+      "entryType": "confirm",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（Flow Music）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Flow Music）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Flow Music）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（Flow Music）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "limitText": "每月 3,000 credits（约 600 首歌）；8 个并发生成" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [1, 3], "limitText": "每月 10,000 credits（约 2,000 首歌）；12 个并发生成" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2, 3], "limitText": "每月 30,000 credits（约 6,000 首歌）；Member 方案" }
+      ]
+    },
+    {
+      "id": "google-pics",
+      "name": "Google Pics 图像创作与编辑",
+      "oneLiner": "用 Gemini Nano Banana 生成、设计和编辑图片，并作为 Docs/Slides 的素材工具。",
+      "description": "Google Pics 是 Gemini 驱动的图像创作与编辑工具，支持提示词生成、风格参考和元素参考。个人账号仅 Google AI Pro 和 Ultra（5x/20x）可用，Plus 不包含；桌面端使用，个人账号在德国不可用。2027-02-28 前提供更高的生成额度，之后可能调整。",
+      "firstStep": "打开 docs.google.com/pics，登录 Pro 或 Ultra 账号后新建图片或上传参考图。",
+      "category": "图像与视频创作",
+      "keywords": ["Google Pics", "Pics", "Nano Banana", "图片生成", "图片编辑", "设计", "海报", "信息图"],
+      "entryUrl": "https://docs.google.com/pics",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/docs/answer/17256710", "label": "Google Docs 帮助：Google Pics 可用范围", "verifiedAt": "2026-12-08" },
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Google Pics 对照", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null, "extraRequirements": "仅桌面端；个人账号在德国不可用；生成功能需支持的语言，额度受 2027-02-28 前促销限制" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": null, "extraRequirements": "仅桌面端；个人账号在德国不可用；生成功能需支持的语言，额度受 2027-02-28 前促销限制" }
+      ]
+    },
+    {
+      "id": "photos-genai",
+      "name": "Google 相册生成式 AI",
+      "oneLiner": "用 Remix 把照片改成不同风格，或用 Photo to video 让静态照片动起来。",
+      "description": "Plus、Pro、Ultra 在 Google 相册中获得 Remix、Photo to video 与 Hypothesis Generation 等生成式 AI 额度，Ultra 额度最高。当前官方页面称该功能在美国提供（Pro 帮助页写作「部分国家」但未给名单），要求 18 岁以上，生成内容带可见与 SynthID 水印。",
+      "firstStep": "在 Google 相册打开一张照片，选择 Remix 或 Photo to video 并挑选风格。",
+      "category": "存储与相册",
+      "keywords": ["Google 相册", "Google Photos", "Remix", "Photo to video", "Hypothesis Generation", "照片转视频", "AI 修图", "生成式 AI"],
+      "entryUrl": "https://photos.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（Photos）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Photos）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Photos）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0], "regions": ["US"], "limitText": "More（多于免费档）", "extraRequirements": "官方称美国；18 岁以上；Android/iPhone/iPad" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [1], "regions": ["US"], "limitText": "Expanded", "extraRequirements": "Pro 帮助页称「部分国家」但未列名单；此处仅确认美国；18 岁以上" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2], "regions": ["US"], "limitText": "Highest", "extraRequirements": "官方称美国；18 岁以上" }
+      ]
+    },
+    {
+      "id": "tv-create-hub",
+      "name": "Google TV Create Hub",
+      "oneLiner": "在 Gemini 版 Google TV 上用 AI 生成视频和图片。",
+      "description": "Create Hub 是 Google TV 上的 AI 生成功能，支持文生视频、图生视频、视频转视频、文生图和图生图。Plus、Pro、Ultra 均可使用并获得不同额度，但仅限美国、18 岁以上，且需要 Gemini 版 TCL Google TV 设备。",
+      "firstStep": "在美国区的 Gemini 版 TCL Google TV 上打开 Create Hub，选择生成模式。",
+      "category": "图像与视频创作",
+      "keywords": ["Google TV", "Create Hub", "电视生成", "TCL", "大屏创作"],
+      "entryUrl": "https://support.google.com/googleone/answer/16882689",
+      "entryType": "confirm",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（Create Hub）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Create Hub）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Create Hub）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国；18 岁以上；需 Gemini 版 TCL Google TV" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [1], "regions": ["US"], "limitText": "更高额度", "extraRequirements": "仅美国；18 岁以上；需 Gemini 版 TCL Google TV" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2], "regions": ["US"], "limitText": "最高额度", "extraRequirements": "仅美国；18 岁以上；需 Gemini 版 TCL Google TV" }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Google One 云存储空间",
+      "oneLiner": "为 Gmail、Google Drive 和 Google 相册提供跨产品的共享云存储。",
+      "description": "Google AI Plus 提供 400 GB 或 2 TB 两个子档，Pro 提供 5 TB 或 10 TB，Ultra 5x 为 20 TB、Ultra 20x 为 30 TB。存储由 Gmail、Drive、相册共享，账号自带的 15 GB 已计入总量；具体子档由购买地区或套餐版本决定。",
+      "firstStep": "打开 one.google.com/storage 查看当前套餐容量与各产品占用。",
+      "category": "存储与相册",
+      "keywords": ["云存储", "Google One", "存储空间", "Gmail 空间", "Drive 空间", "相册空间", "2 TB", "5 TB", "20 TB", "30 TB"],
+      "entryUrl": "https://one.google.com/storage",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐与存储总览", "verifiedAt": "2026-12-08" },
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：套餐存储对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（存储子档）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（存储子档）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（存储子档）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "variants": ["400gb"], "limitText": "400 GB" },
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "variants": ["2tb"], "limitText": "2 TB" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "variants": ["5tb"], "limitText": "5 TB" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "variants": ["10tb"], "limitText": "10 TB" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["5x"], "limitText": "20 TB" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 4], "variants": ["20x"], "limitText": "30 TB" }
+      ]
+    },
+    {
+      "id": "family-sharing",
+      "name": "家庭共享（最多 5 人）",
+      "oneLiner": "把存储空间和部分 Google AI 权益共享给同一家庭组的最多 5 名成员。",
+      "description": "套餐管理员可开启 Google One 家庭共享，最多邀请 5 名同国家/地区的家庭成员，共享存储和 Gemini App、Gemini Notebook、Antigravity 等 AI 权益。Flow 和 Antigravity 的用量由整个家庭组共享而非每人独立；YouTube Premium Lite、Colab、Google Developer Program、Google Home Premium 等仅限管理员，不能共享。",
+      "firstStep": "打开 Google One 设置中的「与家庭共享」，创建家庭组并邀请成员。",
+      "category": "附赠与生态",
+      "keywords": ["家庭共享", "家庭组", "family sharing", "共享存储", "5 人", "家庭成员"],
+      "entryUrl": "https://support.google.com/googleone/answer/9004015",
+      "entryType": "confirm",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/9004015", "label": "Google One 帮助：与家庭共享", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐与家庭共享", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "roles": ["owner"], "limitText": "最多 5 名家庭成员；共享存储与部分 AI 权益" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "roles": ["owner"], "limitText": "最多 5 名家庭成员；共享存储与部分 AI 权益" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "roles": ["owner"], "limitText": "最多 5 名家庭成员；共享存储与部分 AI 权益" }
+      ]
+    },
+    {
+      "id": "youtube-lite",
+      "name": "YouTube Premium Lite 个人版",
+      "oneLiner": "在 YouTube 和 YouTube Kids 上减少广告，并支持离线与后台播放。",
+      "description": "Google AI Pro 付费会员自动获得 YouTube Premium Lite 个人版，无需激活。仅套餐管理员可用，不能与家庭组共享；试用期内不生效，需等试用结束并转为付费订阅。音乐内容、Shorts 和搜索浏览仍可能有广告，且不含 YouTube Music Premium。",
+      "firstStep": "在 YouTube 登录套餐管理员账号，付费订阅生效后权益会自动启用；可在 one.google.com/benefits 查看。",
+      "category": "附赠与生态",
+      "keywords": ["YouTube Premium Lite", "YouTube", "去广告", "离线播放", "后台播放", "YouTube 会员"],
+      "entryUrl": "https://one.google.com/benefits",
+      "entryType": "claim",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/17101453", "label": "Google One 帮助：Google AI Pro 的 YouTube Premium Lite", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/offer/freetrial", "label": "Google One 优惠条款（2026-11-17）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "roles": ["owner"], "billing": ["paid"], "regions": ["DZ", "AR", "AU", "AT", "BD", "BY", "BE", "BO", "BR", "KH", "CA", "CL", "CO", "CR", "DO", "EG", "SV", "FR", "DE", "GT", "HN", "HK", "IN", "IT", "JP", "KE", "KW", "LA", "MY", "MX", "MA", "NP", "NZ", "NI", "NG", "NO", "PK", "PG", "PE", "PH", "PL", "QA", "RO", "SA", "SN", "RS", "SG", "ZA", "ES", "LK", "CH", "TW", "TZ", "TH", "TN", "TR", "GB", "US", "VE", "VN", "ZW"], "limitText": "个人版；仅套餐管理员；不含 YouTube Music Premium" }
+      ]
+    },
+    {
+      "id": "youtube-family",
+      "name": "YouTube Premium 家庭版",
+      "oneLiner": "全家共享 YouTube 与 YouTube Music 的无广告、离线和后台播放。",
+      "description": "Google AI Ultra 在支持国家/地区附带 YouTube Premium 家庭版，最多可与 5 名同住家庭成员共享，覆盖 YouTube 与 YouTube Music 的无广告、离线、后台播放。必须由家庭管理员购买 Ultra 才能共享；部分国家提供的是个人版而非家庭版，官方条款与套餐页表述不完全一致，需以所在国家条款为准。",
+      "firstStep": "由家庭管理员购买 Ultra 后在 one.google.com/benefits 领取，并邀请同住家庭成员加入家庭组。",
+      "category": "附赠与生态",
+      "keywords": ["YouTube Premium", "YouTube 家庭版", "YouTube Music", "家庭共享", "去广告", "Ultra"],
+      "entryUrl": "https://one.google.com/benefits",
+      "entryType": "claim",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（YouTube Premium）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（YouTube Family）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/offer/freetrial", "label": "Google One 优惠条款（2026-11-17）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "regions": ["DZ", "AS", "AR", "AW", "AU", "AT", "AZ", "BH", "BD", "BE", "BM", "BO", "BR", "BG", "KH", "CA", "KY", "CL", "CO", "CR", "HR", "CY", "CZ", "DK", "DO", "EC", "EG", "SV", "EE", "FI", "FR", "GE", "DE", "GH", "GR", "GU", "GT", "HN", "HK", "HU", "IN", "ID", "IQ", "IE", "IL", "IT", "JM", "JP", "JO", "KZ", "KE", "KW", "LA", "LV", "LB", "LI", "LT", "LU", "MK", "MY", "MT", "MX", "MA", "NP", "NL", "NZ", "NI", "NG", "MP", "NO", "OM", "PK", "PA", "PG", "PY", "PE", "PH", "PL", "PT", "PR", "QA", "RO", "SA", "SN", "RS", "SG", "SK", "ZA", "ES", "LK", "SE", "CH", "TW", "TZ", "TH", "TN", "TR", "UG", "UA", "AE", "GB", "US", "VI", "UY", "VN", "YE", "ZW"], "limitText": "家庭版，最多 5 名同住家庭成员（部分国家为个人版）", "extraRequirements": "必须由家庭管理员购买 Ultra；家庭成员须同住；部分国家/地区提供个人版而非家庭版" }
+      ]
+    },
+    {
+      "id": "home-premium",
+      "name": "Google Home Premium",
+      "oneLiner": "用 Gemini 增强智能家居，获得更长的事件历史和更详细的家庭事件说明。",
+      "description": "Google AI Pro 附带 Google Home Premium Standard（30 天事件历史与 Gemini 功能），Ultra 附带 Advanced（24/7 录像历史、事件描述等）。需要 Google Home 应用、兼容设备和网络；家庭组成员不共享该权益，Pro 可按月加购 Advanced。仅列出的国家/地区可用。",
+      "firstStep": "在 Google One 的「权益」页找到 Google Home Premium 卡片，点击查看并绑定现有 Home 结构。",
+      "category": "附赠与生态",
+      "keywords": ["Google Home", "智能家居", "Home Premium", "Nest", "摄像头", "事件历史", "Gemini for Home"],
+      "entryUrl": "https://one.google.com/benefits",
+      "entryType": "claim",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/14674938", "label": "Google One 帮助：激活 Google Home/Health Premium", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Home Premium）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Home Premium）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/9004015", "label": "Google One 帮助：家庭共享（Home Premium 不可共享）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "roles": ["owner"], "regions": ["AU", "AT", "BE", "CA", "DK", "FI", "FR", "DE", "IE", "IT", "JP", "MX", "NL", "NZ", "NO", "ES", "SE", "CH", "GB", "US"], "limitText": "Standard：30 天事件历史与 Gemini 功能", "extraRequirements": "需要 Google Home 应用、兼容设备和网络；家庭组成员不共享；Pro 可加购 Advanced" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "roles": ["owner"], "regions": ["AU", "AT", "BE", "CA", "DK", "FI", "FR", "DE", "IE", "IT", "JP", "MX", "NL", "NZ", "NO", "ES", "SE", "CH", "GB", "US"], "limitText": "Advanced：24/7 录像历史、事件描述等", "extraRequirements": "需要 Google Home 应用、兼容设备和网络；家庭组成员不共享" }
+      ]
+    },
+    {
+      "id": "health-premium",
+      "name": "Google Health Premium",
+      "oneLiner": "用 Gemini 驱动的健康教练获得个性化健身、睡眠与健康指导。",
+      "description": "Google AI Pro 和 Ultra 附带 Google Health Premium，包含 Gemini 驱动的健康教练，可结合 Fitbit/Pixel Watch 数据提供健身、睡眠和健康建议。需要 Google Health 应用并配对 Pixel Watch 或 Fitbit 设备，18 岁以上；该权益可共享给家庭组，试用会员也可用。",
+      "firstStep": "安装 Google Health 应用并配对 Pixel Watch 或 Fitbit，然后在 Google One 权益页激活。",
+      "category": "附赠与生态",
+      "keywords": ["Google Health", "Health Premium", "Fitbit Premium", "健康教练", "睡眠", "健身", "Pixel Watch"],
+      "entryUrl": "https://one.google.com/benefits",
+      "entryType": "claim",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/14674938", "label": "Google One 帮助：激活 Google Home/Health Premium", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googlehealth/answer/14237941", "label": "Google Health 帮助：Google Health Premium 订阅", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Health Premium）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Health Premium）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "billing": ["trial", "paid"], "regions": ["AU", "AT", "BE", "BR", "CA", "CZ", "DK", "EE", "FI", "FR", "DE", "HU", "IN", "ID", "IE", "IT", "JP", "LV", "LT", "MY", "MX", "NL", "NZ", "NO", "PL", "PT", "RO", "SG", "SK", "SI", "KR", "ES", "SE", "CH", "TW", "GB", "US"], "limitText": null, "extraRequirements": "需要 Google Health 应用并配对 Pixel Watch 或 Fitbit；18 岁以上；可共享给家庭组；试用会员可用" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "billing": ["trial", "paid"], "regions": ["AU", "AT", "BE", "BR", "CA", "CZ", "DK", "EE", "FI", "FR", "DE", "HU", "IN", "ID", "IE", "IT", "JP", "LV", "LT", "MY", "MX", "NL", "NZ", "NO", "PL", "PT", "RO", "SG", "SK", "SI", "KR", "ES", "SE", "CH", "TW", "GB", "US"], "limitText": null, "extraRequirements": "需要 Google Health 应用并配对 Pixel Watch 或 Fitbit；18 岁以上；可共享给家庭组；试用会员可用" }
+      ]
+    },
+    {
+      "id": "store-credit",
+      "name": "Google Store 购物返现 10%",
+      "oneLiner": "在 Google Store 购买部分设备可获 10% 返现。",
+      "description": "Google AI Plus 2 TB 子档在美国、加拿大、英国、德国和澳大利亚提供部分 Google Store 购物的 10% 返现。该权益仅套餐管理员可用，不共享给家庭组，试用会员不符合资格。",
+      "firstStep": "在 Google One 权益页查看 Google Store 返现，并按页面提示在 Google Store 购物。",
+      "category": "附赠与生态",
+      "keywords": ["Google Store", "购物返现", "10% 返现", "Pixel", "设备折扣", "Plus 2TB"],
+      "entryUrl": "https://store.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（2 TB 附加权益）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/9004015", "label": "Google One 帮助：家庭共享（Store 返现仅管理员）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/offer/freetrial", "label": "Google One 优惠条款（2026-11-17）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "variants": ["2tb"], "roles": ["owner"], "billing": ["paid"], "regions": ["US", "CA", "GB", "DE", "AU"], "limitText": "部分 Google Store 购物 10% 返现" }
+      ]
+    },
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity 智能体开发平台",
+      "oneLiner": "在 Antigravity 中编排多个 AI 智能体，完成规划、编码和验证。",
+      "description": "Plus、Pro、Ultra 均可使用 Antigravity，并按套餐获得不同的 Agent 请求额度和模型访问：Plus 为 Limited，Pro 为 Expanded 且可用 Gemini 4 Neon，Ultra 为 Higher/Highest 且可用 Carbon 与 Neon。仅支持英语提示词，提供 Windows、macOS、Linux 桌面应用，容量可能波动。",
+      "firstStep": "下载并安装 Google Antigravity，用订阅账号登录后创建项目并分配 Agent。",
+      "category": "开发与 AI 工具",
+      "keywords": ["Antigravity", "Google Antigravity", "AI 编程", "智能体", "Agent", "代码生成", "Gemini 4 Carbon"],
+      "entryUrl": "https://antigravity.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Antigravity 功能对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Antigravity）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Antigravity）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（Antigravity）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "limitText": "Agent 请求：Limited", "extraRequirements": "18 岁以上；仅英语；桌面应用；容量不保证" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "limitText": "Agent 请求：Expanded；可用 Gemini 4 Neon", "extraRequirements": "18 岁以上；仅英语；桌面应用；容量不保证" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "variants": ["5x"], "limitText": "Agent 请求：Higher；可用 Gemini 4 Carbon 与 Neon", "extraRequirements": "18 岁以上；仅英语；桌面应用；容量不保证" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "variants": ["20x"], "limitText": "Agent 请求：Highest；可用 Gemini 4 Carbon 与 Neon", "extraRequirements": "18 岁以上；仅英语；桌面应用；容量不保证" }
+      ]
+    },
+    {
+      "id": "ai-studio",
+      "name": "Google AI Studio",
+      "oneLiner": "在浏览器中试用 Gemini 模型、原型化应用并生成内容。",
+      "description": "Plus、Pro、Ultra 在 Google AI Studio 中获得不同级别的模型访问和用量：Plus 为 Limited，Pro 为 Expanded 且可用 Gemini 4 Neon，Ultra 为 Higher/Highest 且可用 Carbon 与 Neon。AI Studio 面向 18 岁以上用户，在 140 多个国家/地区提供，受 Gemini API 附加条款约束。",
+      "firstStep": "打开 aistudio.google.com，登录后在 Playground 选择模型并开始提示或构建应用。",
+      "category": "开发与 AI 工具",
+      "keywords": ["AI Studio", "Google AI Studio", "Gemini API", "原型", "Playground", "Nano Banana", "Lyria"],
+      "entryUrl": "https://aistudio.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：AI Studio 功能对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（AI Studio）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（AI Studio）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（AI Studio）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "limitText": "高级模型访问：Limited", "extraRequirements": "18 岁以上；140 多个国家/地区" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "limitText": "高级模型访问：Expanded；可用 Gemini 4 Neon", "extraRequirements": "18 岁以上；140 多个国家/地区" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "variants": ["5x"], "limitText": "高级模型访问：Higher；可用 Gemini 4 Carbon 与 Neon", "extraRequirements": "18 岁以上；140 多个国家/地区" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "variants": ["20x"], "limitText": "高级模型访问：Highest；可用 Gemini 4 Carbon 与 Neon", "extraRequirements": "18 岁以上；140 多个国家/地区" }
+      ]
+    },
+    {
+      "id": "colab",
+      "name": "Google Colab 计算单元",
+      "oneLiner": "在 Colab 中获得更多计算单元、更长运行时间和更强加速器。",
+      "description": "Plus、Pro、Ultra 每月分别获得 50、200、1,000（5x）或 2,000（20x）个 Colab 计算单元，并可用更强的加速器与更长运行时间。该权益仅套餐管理员可用，不共享给家庭组，试用会员不符合资格，且仅在官方列出的国家/地区提供。",
+      "firstStep": "打开 colab.research.google.com，登录后查看账号的 Colab 套餐与计算单元余额。",
+      "category": "开发与 AI 工具",
+      "keywords": ["Colab", "Google Colab", "计算单元", "CCU", "GPU", "Jupyter", "Python"],
+      "entryUrl": "https://colab.research.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（Colab）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Colab）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Colab）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/9004015", "label": "Google One 帮助：家庭共享（Colab 仅管理员）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "roles": ["owner"], "billing": ["paid"], "limitText": "每月 50 个计算单元", "regions": ["DZ", "AR", "AU", "AT", "BD", "BE", "BR", "BG", "CA", "CL", "CO", "HR", "CY", "CZ", "DK", "EC", "EG", "EE", "FI", "FR", "DE", "GH", "GR", "HK", "HU", "IN", "ID", "IE", "IL", "IT", "JP", "LV", "LT", "MY", "MX", "MA", "NP", "NL", "NZ", "NG", "NO", "PK", "PE", "PH", "PL", "PT", "RO", "RW", "SA", "SG", "SK", "SI", "ZA", "ES", "LK", "SE", "CH", "TW", "TH", "TN", "TR", "UA", "AE", "GB", "US", "VN"] },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [1, 3], "roles": ["owner"], "billing": ["paid"], "limitText": "每月 200 个计算单元", "regions": ["DZ", "AR", "AU", "AT", "BD", "BE", "BR", "BG", "CA", "CL", "CO", "HR", "CY", "CZ", "DK", "EC", "EG", "EE", "FI", "FR", "DE", "GH", "GR", "HK", "HU", "IN", "ID", "IE", "IL", "IT", "JP", "LV", "LT", "MY", "MX", "MA", "NP", "NL", "NZ", "NG", "NO", "PK", "PE", "PH", "PL", "PT", "RO", "RW", "SA", "SG", "SK", "SI", "ZA", "ES", "LK", "SE", "CH", "TW", "TH", "TN", "TR", "UA", "AE", "GB", "US", "VN"] },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2, 3], "variants": ["5x"], "roles": ["owner"], "billing": ["paid"], "limitText": "每月 1,000 个计算单元", "regions": ["DZ", "AR", "AU", "AT", "BD", "BE", "BR", "BG", "CA", "CL", "CO", "HR", "CY", "CZ", "DK", "EC", "EG", "EE", "FI", "FR", "DE", "GH", "GR", "HK", "HU", "IN", "ID", "IE", "IL", "IT", "JP", "LV", "LT", "MY", "MX", "MA", "NP", "NL", "NZ", "NG", "NO", "PK", "PE", "PH", "PL", "PT", "RO", "RW", "SA", "SG", "SK", "SI", "ZA", "ES", "LK", "SE", "CH", "TW", "TH", "TN", "TR", "UA", "AE", "GB", "US", "VN"] },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2, 3], "variants": ["20x"], "roles": ["owner"], "billing": ["paid"], "limitText": "每月 2,000 个计算单元", "regions": ["DZ", "AR", "AU", "AT", "BD", "BE", "BR", "BG", "CA", "CL", "CO", "HR", "CY", "CZ", "DK", "EC", "EG", "EE", "FI", "FR", "DE", "GH", "GR", "HK", "HU", "IN", "ID", "IE", "IL", "IT", "JP", "LV", "LT", "MY", "MX", "MA", "NP", "NL", "NZ", "NG", "NO", "PK", "PE", "PH", "PL", "PT", "RO", "RW", "SA", "SG", "SK", "SI", "ZA", "ES", "LK", "SE", "CH", "TW", "TH", "TN", "TR", "UA", "AE", "GB", "US", "VN"] }
+      ]
+    },
+    {
+      "id": "android-studio",
+      "name": "Android Studio 中的 Gemini",
+      "oneLiner": "在 Android Studio 中获得更高的 Gemini 代码补全与推理额度。",
+      "description": "Google AI Pro 和 Ultra 付费会员可在 Android Studio 中获得更高的 Gemini 限额与专用容量，用于代码补全和复杂推理；Plus 与免费档相同，不构成升级。该能力面向个人开发者和小团队。",
+      "firstStep": "在 Android Studio 中登录订阅账号并打开 Gemini 助手，查看当前套餐额度。",
+      "category": "开发与 AI 工具",
+      "keywords": ["Android Studio", "Gemini Code Assist", "代码补全", "Android 开发", "IDE", "编程助手"],
+      "entryUrl": "https://support.google.com/googleone/answer/14534406",
+      "entryType": "confirm",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Android Studio 对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Android Studio）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Android Studio）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "billing": ["paid"], "limitText": "更高限额与专用容量", "extraRequirements": "仅付费会员；面向个人开发者与小团队" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "variants": ["5x"], "billing": ["paid"], "limitText": "更高限额与专用容量", "extraRequirements": "仅付费会员；面向个人开发者与小团队" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "variants": ["20x"], "billing": ["paid"], "limitText": "最高限额与专用容量", "extraRequirements": "仅付费会员；面向个人开发者与小团队" }
+      ]
+    },
+    {
+      "id": "developer-program",
+      "name": "Google Developer Program premium",
+      "oneLiner": "获得 Gemini Code Assist 更高配额、Google Cloud credits 和 Firebase Studio 工作区。",
+      "description": "Pro 附带 Google Developer Program premium：Gemini Code Assist 更高配额、每月 10 美元 Google Cloud credits、30 个 Firebase Studio 工作区等。Ultra 5x 为每月 40 美元 Cloud credits，Ultra 20x 为每月 100 美元。该权益仅套餐管理员可用，不能共享给家庭组。",
+      "firstStep": "在 Google One 权益页领取后，用同一 Google 账号登录 Google Developer Program 查看额度。",
+      "category": "开发与 AI 工具",
+      "keywords": ["Google Developer Program", "GDP", "Google Cloud credits", "Firebase Studio", "Gemini Code Assist", "开发者计划"],
+      "entryUrl": "https://developers.google.com/program",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Developer Program 对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Developer Program）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Developer Program）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/9004015", "label": "Google One 帮助：家庭共享（GDP 仅管理员）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "roles": ["owner"], "limitText": "每月 10 美元 Google Cloud credits；30 个 Firebase Studio 工作区" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "variants": ["5x"], "roles": ["owner"], "limitText": "每月 40 美元 Google Cloud credits；30 个 Firebase Studio 工作区" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 2, 3], "variants": ["20x"], "roles": ["owner"], "limitText": "每月 100 美元 Google Cloud credits；30 个 Firebase Studio 工作区" }
+      ]
+    },
+    {
+      "id": "search-ai-mode",
+      "name": "Google 搜索 AI 模式",
+      "oneLiner": "在 Google 搜索的 AI 模式中获得更高的高级模型、图像生成和智能体额度。",
+      "description": "Plus、Pro、Ultra 在 Google 搜索 AI 模式中获得逐级提高的高级模型、图像生成与智能体能力额度。Pro 起可在 AI 模式中使用 Gemini 4 Carbon，Ultra 额度更高；AI 模式中的 Nano Banana Pro 与 Carbon 仅在部分国家/地区提供，智能体能力目前仅限美国。",
+      "firstStep": "打开 Google 搜索，切换到 AI 模式并提出问题；部分高级能力需在支持的国家/地区。",
+      "category": "聊天与模型",
+      "keywords": ["Google 搜索", "AI 模式", "AI Mode", "搜索生成", "Gemini 4 Carbon", "Nano Banana Pro", "智能体搜索"],
+      "entryUrl": "https://www.google.com/",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Google 搜索对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（搜索）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（搜索）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（搜索）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": "高级模型、图像生成、智能体能力：More", "extraRequirements": "AI 模式中的 Nano Banana Pro 与 Gemini 4 Carbon 仅部分国家/地区；智能体能力仅美国" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "limitText": "高级模型、图像生成、智能体能力：Expanded；AI 模式可用 Gemini 4 Carbon", "extraRequirements": "Gemini 4 Carbon 与 Nano Banana Pro 在 AI 模式中仅部分国家/地区；智能体能力仅美国；Personal Intelligence 早期访问另见单独条目" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "variants": ["5x"], "limitText": "高级模型、图像生成、智能体能力：Higher；AI 模式可用 Gemini 4 Carbon", "extraRequirements": "Gemini 4 Carbon 与 Nano Banana Pro 在 AI 模式中仅部分国家/地区；智能体能力仅美国" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 3], "variants": ["20x"], "limitText": "高级模型、图像生成、智能体能力：Highest；AI 模式可用 Gemini 4 Carbon", "extraRequirements": "Gemini 4 Carbon 与 Nano Banana Pro 在 AI 模式中仅部分国家/地区；智能体能力仅美国" }
+      ]
+    },
+    {
+      "id": "search-personal-intelligence",
+      "name": "AI 模式 Personal Intelligence 早期访问",
+      "oneLiner": "在 Google 搜索 AI 模式中优先体验个性化智能能力。",
+      "description": "Google AI Pro 和 Ultra 可在美国优先体验 AI 模式中的 Personal Intelligence。该能力会结合用户的 Google 应用信息提供更个性化的结果，需登录并满足美国区要求，具体上线范围以官方为准。",
+      "firstStep": "在美国区账号的 Google 搜索中切换到 AI 模式，查看 Personal Intelligence 入口。",
+      "category": "聊天与模型",
+      "keywords": ["Personal Intelligence", "个性化搜索", "AI 模式", "Google 搜索", "早期访问"],
+      "entryUrl": "https://www.google.com/",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：搜索 Personal Intelligence 对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（Personal Intelligence）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "regions": ["US"], "limitText": null },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "regions": ["US"], "limitText": null }
+      ]
+    },
+    {
+      "id": "chrome-auto-browse",
+      "name": "Chrome 自动浏览",
+      "oneLiner": "让 Gemini 在 Chrome 中代为完成比较、预订和填表等多步网页任务。",
+      "description": "Plus、Pro、Ultra 可在 Gemini in Chrome 中使用自动浏览完成多步骤任务，例如比较商品、查找机酒、预约餐厅。当前仅在美国和印度提供，需 18 岁以上、Chrome 144 或更高版本并登录 Chrome；购买套餐后需重启浏览器。",
+      "firstStep": "在 Chrome 中登录并打开 Gemini 侧边栏，选择自动浏览并描述要完成的任务。",
+      "category": "办公与写作",
+      "keywords": ["Chrome", "自动浏览", "auto browse", "Gemini in Chrome", "网页自动化", "比价", "预订"],
+      "entryUrl": "https://www.google.com/chrome/",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（Chrome）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Chrome）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Chrome）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（Chrome auto browse）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "regions": ["US", "IN"], "limitText": "More", "extraRequirements": "18 岁以上；Chrome 144+；需登录 Chrome；购买后重启浏览器" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [1, 3], "regions": ["US", "IN"], "limitText": "Expanded", "extraRequirements": "18 岁以上；Chrome 144+；需登录 Chrome；购买后重启浏览器" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2, 3], "variants": ["5x"], "regions": ["US", "IN"], "limitText": "Higher", "extraRequirements": "18 岁以上；Chrome 144+；需登录 Chrome；购买后重启浏览器" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [2, 3], "variants": ["20x"], "regions": ["US", "IN"], "limitText": "Highest", "extraRequirements": "18 岁以上；Chrome 144+；需登录 Chrome；购买后重启浏览器" }
+      ]
+    },
+    {
+      "id": "finance-deep-search",
+      "name": "Google 财经深度搜索",
+      "oneLiner": "在 Google 财经中用深度搜索快速梳理公司、市场和财务信息。",
+      "description": "Plus、Pro、Ultra 在 Google 财经的 Deep Search 中获得比免费档更高的额度。该功能目前仅在美国提供，需登录 Google 账号使用。",
+      "firstStep": "打开 Google 财经，搜索公司或市场主题并使用 Deep Search 入口。",
+      "category": "笔记与研究",
+      "keywords": ["Google 财经", "Google Finance", "Deep Search", "深度搜索", "股票", "财报", "市场研究"],
+      "entryUrl": "https://www.google.com/finance",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Google 财经对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（Google 财经）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "regions": ["US"], "limitText": "More" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "regions": ["US"], "limitText": "Expanded" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "variants": ["5x"], "regions": ["US"], "limitText": "Higher" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "variants": ["20x"], "regions": ["US"], "limitText": "Highest" }
+      ]
+    },
+    {
+      "id": "playground",
+      "name": "Playground 游戏生成",
+      "oneLiner": "用 AI 工具把游戏点子做成可玩的原型，或试玩他人作品。",
+      "description": "Playground 让用户用 AI 创建和游玩小游戏，Plus、Pro、Ultra 获得逐级提高的生成额度。仅限 18 岁以上、支持的国家/地区；官方未给出完整国家名单，需在页面确认可用性。",
+      "firstStep": "打开 playground.google，登录后创建游戏或浏览他人作品。",
+      "category": "附赠与生态",
+      "keywords": ["Playground", "游戏生成", "AI 游戏", "互动世界", "小游戏"],
+      "entryUrl": "https://support.google.com/googleone/answer/16882689",
+      "entryType": "confirm",
+      "sources": [
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Playground 对照", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16882689", "label": "Google One 帮助：使用 Google AI Plus 权益（Playground）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Playground）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Playground）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "plus", "verifyStatus": "confirmed", "sourceIndexes": [0, 1], "limitText": "More", "extraRequirements": "18 岁以上；仅支持的国家/地区，官方未列完整名单" },
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0, 2], "limitText": "Expanded", "extraRequirements": "18 岁以上；仅支持的国家/地区，官方未列完整名单" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "variants": ["5x"], "limitText": "Higher", "extraRequirements": "18 岁以上；仅支持的国家/地区，官方未列完整名单" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 3], "variants": ["20x"], "limitText": "Highest", "extraRequirements": "18 岁以上；仅支持的国家/地区，官方未列完整名单" }
+      ]
+    },
+    {
+      "id": "project-genie",
+      "name": "Project Genie 交互世界模型",
+      "oneLiner": "用文本和图片生成可探索、可游玩的交互式世界。",
+      "description": "Project Genie 是 Google 的交互世界模型研究原型，Ultra 订阅者可生成并探索交互环境，还可在 Playground 中构建和游玩自定义游戏。仅 Ultra 提供，18 岁以上，在 140 多个国家/地区可用。",
+      "firstStep": "在 Google One 或 Project Genie 官方页面登录 Ultra 账号，输入世界描述并生成。",
+      "category": "图像与视频创作",
+      "keywords": ["Project Genie", "Genie", "世界模型", "交互世界", "游戏生成", "Ultra 独占"],
+      "entryUrl": "https://support.google.com/googleone/answer/16286513",
+      "entryType": "confirm",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Project Genie）", "verifiedAt": "2026-12-08" },
+        { "url": "https://one.google.com/intl/en/about/google-ai-plans/", "label": "Google One：Google AI 套餐总览（Project Genie）", "verifiedAt": "2026-12-08" },
+        { "url": "https://gemini.google.com/us/subscriptions/", "label": "Gemini 订阅页：Project Genie 对照", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [0, 1, 2], "limitText": null, "extraRequirements": "仅 Ultra；18 岁以上；140 多个国家/地区；需登录 Google 账号" }
+      ]
+    },
+    {
+      "id": "earth-gemini",
+      "name": "Google Earth 中的 Gemini",
+      "oneLiner": "在 Google Earth 中用对话式 AI 做地理空间分析。",
+      "description": "Pro 和 Ultra 在 Google Earth 网页版中获得比免费档更高的 Gemini 额度，可用于识别潜在选址、可视化边界和展示兴趣点。仅限美国、网页版，13 岁以上；该功能仍为实验性。",
+      "firstStep": "在美国区账号打开 earth.google.com，登录后打开 Gemini 对话入口。",
+      "category": "笔记与研究",
+      "keywords": ["Google Earth", "Google 地球", "地理分析", "GIS", "选址", "地图 AI"],
+      "entryUrl": "https://earth.google.com",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Google Earth）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Google Earth）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0], "regions": ["US"], "limitText": "更高额度", "extraRequirements": "仅美国、网页版；13 岁以上；实验性功能" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [1], "regions": ["US"], "limitText": "最高额度", "extraRequirements": "仅美国、网页版；13 岁以上；实验性功能" }
+      ]
+    },
+    {
+      "id": "dreambeans",
+      "name": "Dreambeans 个性化每日故事",
+      "oneLiner": "把日历、相册和 YouTube 的信息整理成个性化每日故事。",
+      "description": "Dreambeans 是 Google Labs 的实验项目，可连接 Google 日历、相册和 YouTube，生成个性化每日故事。Pro 和 Ultra 可用，仅美国、英语、Android 与 iPhone/iPad，18 岁以上；伊利诺伊州和得克萨斯州不支持连接 Google 相册。",
+      "firstStep": "在美国区账号打开 Dreambeans 官方页面，授权连接日历、相册或 YouTube 后查看每日故事。",
+      "category": "附赠与生态",
+      "keywords": ["Dreambeans", "每日故事", "Google Labs", "个性化", "日历", "相册", "YouTube"],
+      "entryUrl": "https://support.google.com/googleone/answer/14534406",
+      "entryType": "confirm",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（Dreambeans）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（Dreambeans）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、英语；18 岁以上；Android 与 iPhone/iPad；伊利诺伊州和得克萨斯州不支持连接 Google 相册" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [1], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、英语；18 岁以上；Android 与 iPhone/iPad；伊利诺伊州和得克萨斯州不支持连接 Google 相册" }
+      ]
+    },
+    {
+      "id": "search-ai-calling",
+      "name": "搜索 AI 代打电话询价",
+      "oneLiner": "让 Google 代为联系本地商家，询问价格和可预约时间。",
+      "description": "Pro 和 Ultra 可在 Google 搜索中使用「Have AI check pricing」，由 Google 代用户联系美发、汽修、维修、宠物美容等本地商家并询问价格与档期。仅美国、英语、已登录用户，支持网页、Android 和 iOS。",
+      "firstStep": "在美国区账号的 Google 搜索中搜索本地服务，选择「Have AI check pricing」并授权。",
+      "category": "办公与写作",
+      "keywords": ["AI 打电话", "Have AI check pricing", "本地商家", "询价", "预约", "Google 搜索"],
+      "entryUrl": "https://www.google.com/",
+      "entryType": "open",
+      "sources": [
+        { "url": "https://support.google.com/googleone/answer/14534406", "label": "Google One 帮助：使用 Google AI Pro 权益（AI 询价）", "verifiedAt": "2026-12-08" },
+        { "url": "https://support.google.com/googleone/answer/16286513", "label": "Google One 帮助：使用 Google AI Ultra 权益（AI 询价）", "verifiedAt": "2026-12-08" }
+      ],
+      "offers": [
+        { "plan": "pro", "verifyStatus": "confirmed", "sourceIndexes": [0], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、英语；需登录；建议开启 Web & App Activity" },
+        { "plan": "ultra", "verifyStatus": "confirmed", "sourceIndexes": [1], "regions": ["US"], "limitText": null, "extraRequirements": "仅美国、英语；需登录；建议开启 Web & App Activity" }
+      ]
+    }
+  ]
+}
