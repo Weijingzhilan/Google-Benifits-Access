@@ -83,6 +83,16 @@ const STATES = [
     openProfile: true
   },
   {
+    name: '05b-subtier-linked',
+    dataset: 'official',
+    options: {
+      profile: { plan: 'pro', region: null, billing: null, role: 'owner', subTier: '5tb' },
+      view: 'mine',
+      favorites: FAVORITES
+    },
+    openProfile: true
+  },
+  {
     name: '06-about',
     options: { profile: PROFILE, view: 'mine', favorites: FAVORITES },
     openAbout: true
@@ -119,6 +129,29 @@ const STATES = [
       view: 'mine',
       favorites: [],
       expandedSites: ['gmail']
+    }
+  },
+  {
+    name: '11-dark-expanded',
+    options: {
+      profile: PROFILE, view: 'mine', favorites: FAVORITES,
+      expandedSites: [DATASET === 'sample' ? 'notebooklm' : 'gemini'],
+      theme: 'dark'
+    }
+  },
+  {
+    name: '12-dark-detail',
+    options: {
+      profile: PROFILE, view: 'mine', favorites: FAVORITES,
+      detailId: 'gemini-app', theme: 'dark'
+    }
+  },
+  {
+    name: '13-light-expanded',
+    options: {
+      profile: PROFILE, view: 'mine', favorites: FAVORITES,
+      expandedSites: [DATASET === 'sample' ? 'notebooklm' : 'gemini'],
+      theme: 'light'
     }
   }
 ];
@@ -227,6 +260,11 @@ async function runCaptures() {
     for (const state of STATES) {
       if (state.dataset && state.dataset !== DATASET) continue;
       await applyState(win, state.options);
+      const themeRequest = state.theme || (state.options && state.options.theme) || 'system';
+      const appliedTheme = await win.webContents.executeJavaScript(
+        'window.__review.setTheme(' + JSON.stringify(themeRequest) + ')'
+      );
+      await delay(120);
       if (state.openProfile) {
         await win.webContents.executeJavaScript('window.__review.openProfile()');
         await delay(200);
@@ -274,7 +312,12 @@ async function runCaptures() {
         rows: snapshot.benefitRowCount,
         expandedSites: snapshot.expandedSites,
         purpose: snapshot.purpose,
+        theme: snapshot.theme,
+        themeRequest: themeRequest,
+        themeApplied: appliedTheme ? appliedTheme.theme : null,
+        effectiveDark: snapshot.effectiveDark,
         siteOrder: snapshot.siteOrder.slice(0, 8),
+        subTier: snapshot.profile ? snapshot.profile.subTier : null,
         region: snapshot.region ? {
           code: snapshot.region.code,
           expanded: snapshot.region.expanded,
@@ -351,7 +394,7 @@ async function runKeyboard() {
   // 从头开始 Tab：先模糊，activeElement 回到 body。
   await win.webContents.executeJavaScript('document.activeElement && document.activeElement.blur()');
   const expectedTabIds = [
-    'tab-mine', 'tab-all', 'profile-button', 'renewal-button', 'about-button',
+    'tab-mine', 'tab-all', 'profile-button', 'renewal-button', 'theme-button', 'about-button',
     'search-input', 'category-select'
   ];
   // 未激活筛选时「清除筛选」应被 hidden 隐藏，不进入 Tab 顺序。
@@ -378,6 +421,13 @@ async function runKeyboard() {
   check('键盘焦点 :focus-visible 可见',
     tabOrder.slice(0, expectedTabIds.length).every(function (f) { return f.focusVisible; }),
     tabOrder.slice(0, expectedTabIds.length).map(function (f) { return f.id + '=' + f.focusVisible; }).join(', '));
+
+  // 主题按钮键盘可用，并在三种模式间轮换。
+  await win.webContents.executeJavaScript('document.getElementById("theme-button").focus()');
+  await sendKey(win, 'Enter');
+  let themeSnap = await win.webContents.executeJavaScript('window.__review.snapshot()');
+  check('Enter 切换主题按钮（跟随系统 → 浅色）', themeSnap.theme === 'light', themeSnap.theme);
+  await win.webContents.executeJavaScript('window.__review.setTheme("system")');
 
   // Ctrl+K 聚焦搜索。
   await sendKey(win, 'K', ['control']);
@@ -467,6 +517,64 @@ async function runKeyboard() {
   check('续费提醒对话框键盘打开与 Esc 关闭',
     renewalOpen && !snap.modal, 'open=' + renewalOpen + ' closed=' + !snap.modal);
 
+  // 订阅子档改为与套餐联动的下拉框，切换套餐重置并可选对应档位。
+  await win.webContents.executeJavaScript('window.__review.openProfile()');
+  await delay(150);
+  let subTierSnap = await win.webContents.executeJavaScript('window.__review.subTierSnapshot()');
+  const subTierTag = await win.webContents.executeJavaScript(
+    '(document.getElementById("profile-subtier") || {}).tagName || ""'
+  );
+  check('Pro 套餐子档是下拉框，选项为不确定 / 5 TB / 10 TB',
+    subTierTag === 'SELECT' && !!subTierSnap && subTierSnap.value === '' &&
+    JSON.stringify(subTierSnap.options.map(function (o) { return o.value; })) ===
+      JSON.stringify(['', '5tb', '10tb']) &&
+    subTierSnap.options[1].label === '5 TB' && subTierSnap.options[2].label === '10 TB',
+    'tag=' + subTierTag + ' value=' + (subTierSnap && subTierSnap.value) +
+    ' options=' + (subTierSnap ? subTierSnap.options.map(function (o) { return o.label; }).join('/') : 'null'));
+
+  subTierSnap = await win.webContents.executeJavaScript('window.__review.selectPlan("plus")');
+  check('切换套餐后子档重置为不确定，只保留该套餐档位',
+    !!subTierSnap && subTierSnap.value === '' &&
+    JSON.stringify(subTierSnap.options.map(function (o) { return o.value; })) ===
+      JSON.stringify(['', '400gb', '2tb']) &&
+    subTierSnap.options[1].label === '400 GB' && subTierSnap.options[2].label === '2 TB',
+    'value=' + (subTierSnap && subTierSnap.value) +
+    ' options=' + (subTierSnap ? subTierSnap.options.map(function (o) { return o.label; }).join('/') : 'null'));
+
+  await win.webContents.executeJavaScript('window.__review.selectSubTier("400gb")');
+  await win.webContents.executeJavaScript(
+    'document.querySelector("#profile-form button[type=submit]").focus()'
+  );
+  await sendKey(win, 'Enter');
+  await delay(200);
+  snap = await win.webContents.executeJavaScript('window.__review.snapshot()');
+  check('Plus 套餐保存 400 GB 子档',
+    !snap.modal && snap.profile && snap.profile.plan === 'plus' && snap.profile.subTier === '400gb',
+    'plan=' + (snap.profile && snap.profile.plan) + ' subTier=' + (snap.profile && snap.profile.subTier) +
+    ' modal=' + snap.modal);
+
+  await win.webContents.executeJavaScript('window.__review.openProfile()');
+  await delay(150);
+  subTierSnap = await win.webContents.executeJavaScript('window.__review.selectPlan("ultra")');
+  check('Ultra 套餐子档选项为不确定 / 5x / 20x',
+    !!subTierSnap && subTierSnap.value === '' &&
+    JSON.stringify(subTierSnap.options.map(function (o) { return o.value; })) ===
+      JSON.stringify(['', '5x', '20x']) &&
+    subTierSnap.options[1].label === '5x' && subTierSnap.options[2].label === '20x',
+    'value=' + (subTierSnap && subTierSnap.value) +
+    ' options=' + (subTierSnap ? subTierSnap.options.map(function (o) { return o.label; }).join('/') : 'null'));
+  await win.webContents.executeJavaScript('window.__review.selectSubTier("5x")');
+  await win.webContents.executeJavaScript(
+    'document.querySelector("#profile-form button[type=submit]").focus()'
+  );
+  await sendKey(win, 'Enter');
+  await delay(200);
+  snap = await win.webContents.executeJavaScript('window.__review.snapshot()');
+  check('Ultra 套餐保存 5x 子档',
+    !snap.modal && snap.profile && snap.profile.plan === 'ultra' && snap.profile.subTier === '5x',
+    'plan=' + (snap.profile && snap.profile.plan) + ' subTier=' + (snap.profile && snap.profile.subTier) +
+    ' modal=' + snap.modal);
+
   // 地区搜索组合框：默认不确定、键盘搜索/选择/清除、Esc 只收起候选。
   await win.webContents.executeJavaScript('window.__review.openProfile()');
   await delay(150);
@@ -529,6 +637,31 @@ async function runKeyboard() {
   check('清除地区后保存为不确定，不猜测地区',
     snap.profile && snap.profile.region === null && !snap.modal,
     'region=' + (snap.profile && snap.profile.region));
+
+  await applyState(win, { view: 'all', expandedSites: ['gemini', 'photos'] });
+  check('权益列表不显示使用提示，网站入口仍保留', await win.webContents.executeJavaScript(`
+    document.querySelectorAll('.benefit-row').length > 0 &&
+    !!document.querySelector('[data-action="open-site"][data-site-id="gemini"]') &&
+    Array.from(document.querySelectorAll('.benefit-row')).every(row =>
+      !/第一步|在哪里用/.test(row.textContent) && !row.querySelector('.usage-hint'))
+  `));
+
+  await applyState(win, { view: 'all', detailId: 'gemini-app' });
+  check('没有专门提示的权益不显示「在哪里用」', await win.webContents.executeJavaScript(`
+    window.__review.snapshot().modal === 'detail' &&
+    !/第一步|在哪里用/.test(document.querySelector('.modal').textContent) &&
+    !document.querySelector('.modal .usage-hint')
+  `));
+
+  const hintBenefitId = DATASET === 'official' ? 'photos-genai' : 'docs-gemini';
+  await applyState(win, { view: 'all', detailId: hintBenefitId });
+  check('有具体入口的权益只在详情显示「在哪里用」', await win.webContents.executeJavaScript(`
+    (() => {
+      const hint = document.querySelector('.modal .usage-hint');
+      return !!hint && hint.previousElementSibling.textContent === '在哪里用' &&
+        /Remix|Gemini/.test(hint.textContent);
+    })()
+  `));
 
   win.destroy();
   const report = {

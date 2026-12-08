@@ -6,6 +6,7 @@ const { app, BrowserWindow, ipcMain, session, shell } = require('electron');
 const urlPolicy = require('../shared/url-policy.js');
 const { validateBenefitData } = require('../shared/eligibility.js');
 const Settings = require('./app-settings.cjs');
+const packageInfo = require('../package.json');
 
 const APP_ROOT = path.resolve(__dirname, '..');
 
@@ -129,9 +130,19 @@ function registerIpc() {
       return { ok: false, error: '系统浏览器打开失败' };
     }
   });
+  ipcMain.handle('app:info', function () {
+    return { ok: true, version: packageInfo.version, packaged: app.isPackaged };
+  });
+  ipcMain.handle('window:get-behavior', function () {
+    return { ok: true, closeToTray: Settings.getCloseToTray() };
+  });
+  ipcMain.handle('window:set-behavior', function (_event, closeToTray) {
+    return Settings.setCloseToTray(closeToTray === true);
+  });
   ipcMain.handle('renewal:get', function () {
     const renewal = Settings.getRenewal();
     renewal.autostart = Settings.getAutostart();
+    renewal.closeToTray = Settings.getCloseToTray();
     return renewal;
   });
   ipcMain.handle('renewal:save', function (_event, raw) {

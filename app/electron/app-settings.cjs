@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const { app } = require('electron');
 const Renewal = require('../shared/renewal.js');
 
-const DEFAULT_FLAGS = { closeToTrayHintShown: false };
+const DEFAULT_FLAGS = { closeToTrayHintShown: false, closeToTray: true };
 
 function settingsFile() {
   return path.join(app.getPath('userData'), 'settings.json');
@@ -105,6 +105,15 @@ function loginArgs() {
   return app.isPackaged ? ['--hidden'] : [app.getAppPath(), '--hidden'];
 }
 
+function getCloseToTray() {
+  return readSettings().flags.closeToTray !== false;
+}
+
+function setCloseToTray(enabled) {
+  setFlag('closeToTray', enabled === true);
+  return { ok: true, closeToTray: getCloseToTray() };
+}
+
 function getAutostart() {
   try {
     const info = app.getLoginItemSettings({ path: process.execPath, args: loginArgs() });
@@ -135,6 +144,8 @@ module.exports = {
   markNotified,
   getFlag,
   setFlag,
+  getCloseToTray,
+  setCloseToTray,
   getAutostart,
   setAutostart
 };

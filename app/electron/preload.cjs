@@ -15,11 +15,23 @@ contextBridge.exposeInMainWorld('benefitsApi', {
   openExternal: function (url) {
     return ipcRenderer.invoke('benefits:open-external', url);
   },
+  appInfo: function () {
+    return ipcRenderer.invoke('app:info');
+  },
+  getWindowBehavior: function () {
+    return ipcRenderer.invoke('window:get-behavior');
+  },
+  setWindowBehavior: function (closeToTray) {
+    return ipcRenderer.invoke('window:set-behavior', closeToTray);
+  },
   renewalGet: function () {
     return ipcRenderer.invoke('renewal:get');
   },
   renewalSave: function (raw) {
     return ipcRenderer.invoke('renewal:save', raw);
+  },
+  renewalTest: function (raw) {
+    return ipcRenderer.invoke('renewal:test', raw);
   },
   autostartSet: function (enabled) {
     return ipcRenderer.invoke('autostart:set', enabled);

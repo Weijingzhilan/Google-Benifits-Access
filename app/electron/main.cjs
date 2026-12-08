@@ -1,7 +1,7 @@
 'use strict';
 
 const path = require('node:path');
-const { app, Menu, Tray, BrowserWindow } = require('electron');
+const { app, ipcMain, Menu, Tray, BrowserWindow } = require('electron');
 const { createWindow, registerIpc } = require('./core.cjs');
 const Settings = require('./app-settings.cjs');
 const RenewalService = require('./renewal-service.cjs');
@@ -50,7 +50,7 @@ function buildWindow() {
   const win = createWindow({ show: !START_HIDDEN });
   win.setMenuBarVisibility(false);
   win.on('close', function (event) {
-    if (quitting || !tray) return;
+    if (quitting || !tray || !Settings.getCloseToTray()) return;
     event.preventDefault();
     win.hide();
     if (!Settings.getFlag('closeToTrayHintShown')) {
@@ -93,6 +93,14 @@ function buildTray() {
         Settings.setAutostart(item.checked);
       }
     },
+    {
+      label: '关闭窗口时缩到托盘',
+      type: 'checkbox',
+      checked: Settings.getCloseToTray(),
+      click: function (item) {
+        Settings.setCloseToTray(item.checked);
+      }
+    },
     { type: 'separator' },
     {
       label: '明确退出',
@@ -107,6 +115,9 @@ function buildTray() {
 
 app.whenReady().then(function () {
   registerIpc();
+  ipcMain.handle('renewal:test', function (_event, raw) {
+    return RenewalService.test(raw);
+  });
   buildTray();
   mainWindow = buildWindow();
 
@@ -134,6 +145,6 @@ app.on('before-quit', function () {
 });
 
 app.on('window-all-closed', function () {
-  // 有托盘时关闭窗口只隐藏窗口；没有托盘（创建失败）才退出。
-  if (!tray) app.quit();
+  // 默认关闭窗口缩到托盘；用户选择直接退出或托盘创建失败时才结束进程。
+  if (!tray || !Settings.getCloseToTray()) app.quit();
 });

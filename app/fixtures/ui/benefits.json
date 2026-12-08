@@ -155,6 +155,7 @@
       "oneLiner": "在 Google 文档里起草、改写和总结内容。",
       "description": "样例条目：文档中的 Gemini 侧边栏可协助写作与总结。样本中 Pro 的可用性已核实，Plus 的可用性仍待官方核实。",
       "firstStep": "打开 Google 文档，点击右上角 Gemini 图标，输入写作或总结指令。",
+      "usageHint": "在 Google 文档右上角点 Gemini 图标。",
       "category": "办公与写作",
       "keywords": ["Docs", "文档", "写作", "总结", "Gemini"],
       "entryUrl": "https://docs.google.com/",

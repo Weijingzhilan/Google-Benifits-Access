@@ -8,12 +8,16 @@
   var N = window.BenefitsRenewal;
   var X = window.BenefitsRecommend;
   var Reg = window.BenefitsRegions;
+  var P = window.BenefitsProfileFields;
+  var CV = window.BenefitsCategoryVisuals;
 
   var KEY_PROFILE = 'pbn.profile.v1';
   var KEY_FAVORITES = 'pbn.favorites.v1';
   var KEY_OPENS = 'pbn.opens.v1';
   var KEY_SITE_OPENS = 'pbn.siteOpens.v1';
   var KEY_PURPOSE = 'pbn.purpose.v1';
+  var KEY_THEME = 'pbn.theme.v1';
+  var THEMES = ['system', 'light', 'dark'];
   var TODAY = L.todayISOFrom(new Date());
 
   var state = {
@@ -39,7 +43,10 @@
     onboardingDismissed: false,
     renewal: null,
     renewalNext: null,
-    autostart: false
+    autostart: false,
+    closeToTray: true,
+    appVersion: '',
+    theme: 'system'
   };
 
   var els = {};
@@ -77,6 +84,17 @@
     };
   }
 
+  function allowedSubTiers(plan) {
+    return P.variantsForPlan(state.data ? state.data.benefits : [], plan);
+  }
+
+  function sanitizeProfile(profile) {
+    if (!profile || !state.data) return profile;
+    var subTier = P.normalizeSubTier(profile.subTier, allowedSubTiers(profile.plan));
+    if (subTier === profile.subTier) return profile;
+    return Object.assign({}, profile, { subTier: subTier });
+  }
+
   function saveProfile(profile) {
     state.profile = profile;
     writeJson(KEY_PROFILE, profile);
@@ -102,6 +120,40 @@
   function savePurpose(value) {
     state.purpose = X.normalizePurpose(value);
     writeJson(KEY_PURPOSE, state.purpose);
+  }
+
+  function normalizeTheme(value) {
+    return THEMES.indexOf(value) === -1 ? 'system' : value;
+  }
+
+  function themeLabel(value) {
+    if (value === 'light') return '浅色';
+    if (value === 'dark') return '深色';
+    return '跟随系统';
+  }
+
+  function resolvedTheme() {
+    if (state.theme !== 'system') return state.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(value) {
+    state.theme = normalizeTheme(value);
+    document.documentElement.setAttribute('data-theme', resolvedTheme());
+    writeJson(KEY_THEME, state.theme);
+    if (els.themeButton) {
+      els.themeButton.title = '主题：' + themeLabel(state.theme) + '（点击切换）';
+      els.themeButton.setAttribute('aria-label', '切换主题，当前' + themeLabel(state.theme));
+    }
+    if (els.themeIcon) {
+      els.themeIcon.textContent = state.theme === 'dark' ? '☾' : state.theme === 'light' ? '☀' : '◐';
+    }
+  }
+
+  function cycleTheme() {
+    var index = THEMES.indexOf(state.theme);
+    applyTheme(THEMES[(index + 1) % THEMES.length]);
+    toast('主题已切换为：' + themeLabel(state.theme), null);
   }
 
   /* ---------- 工具 ---------- */
@@ -146,7 +198,7 @@
     if (profile.billing) parts.push(L.BILLING_LABELS[profile.billing]);
     if (profile.role) parts.push(L.ROLE_LABELS[profile.role]);
     if (profile.region) parts.push(L.regionLabel(profile.region));
-    if (profile.subTier) parts.push('子档 ' + profile.subTier);
+    if (profile.subTier) parts.push('子档 ' + P.subTierLabel(profile.subTier));
     if (short) {
       return head + (parts.length ? ' · ' + parts.slice(0, 2).join(' · ') : '');
     }
@@ -411,6 +463,52 @@
     return names.join('、') + (group.items.length > 3 ? ' 等' : '');
   }
 
+  function categoryChip(category) {
+    var meta = CV.meta(category);
+    return '<span class="chip chip--category" data-cat="' + esc(meta.key) + '">' +
+      CV.iconHtml(category, 'cat-icon') + esc(category) + '</span>';
+  }
+
+  function categoryBadges(group) {
+    var seen = {};
+    var html = '';
+    group.items.forEach(function (item) {
+      var category = item.benefit.category;
+      if (seen[category]) return;
+      seen[category] = true;
+      var meta = CV.meta(category);
+      html += '<span class="site-cat-badge" data-cat="' + esc(meta.key) + '" title="' + esc(category) + '">' +
+        CV.iconHtml(category, 'cat-icon') + '</span>';
+    });
+    return html ? '<span class="site-cats" aria-label="包含的分类">' + html + '</span>' : '';
+  }
+
+  function regionSummary(benefit, evaluation) {
+    var offers = offersForCard(benefit, evaluation);
+    if (!offers.length) return null;
+    var restricted = offers.filter(function (offer) {
+      return Array.isArray(offer.regions) && offer.regions.length > 0;
+    });
+    if (!restricted.length) {
+      return { text: '不限', title: '数据未标注地区限制；仍以 Google 官方可用性为准' };
+    }
+    var union = [];
+    restricted.forEach(function (offer) {
+      offer.regions.forEach(function (code) {
+        if (union.indexOf(code) === -1) union.push(code);
+      });
+    });
+    var names = union.map(function (code) { return L.regionLabel(code); });
+    var partial = restricted.length !== offers.length;
+    var text = union.length <= 3
+      ? (partial ? '部分限 ' : '') + union.map(function (code) { return L.regionLabel(code); }).join('、')
+      : (partial ? '部分限 ' : '限 ') + union.length + ' 个地区';
+    return {
+      text: text,
+      title: (partial ? '部分规则有地区限制：' : '允许地区：') + names.join('、')
+    };
+  }
+
   function siteCardHtml(group) {
     var expanded = state.expandedSites.has(group.id);
     var openCheck = group.openUrl ? U.validate(group.openUrl) : null;
@@ -438,6 +536,7 @@
       (expanded ? ' is-expanded' : '') + '" data-site-id="' + esc(group.id) + '">' +
       '<div class="site-card-head"><div class="site-card-heading">' +
       '<h3 class="site-name">' + esc(group.name) + '</h3>' +
+      categoryBadges(group) +
       (group.favorite ? '<span class="site-favorite-mark" title="组内含收藏" aria-label="组内含收藏">★</span>' : '') +
       '<span class="site-count">' + group.items.length + ' 项权益</span>' +
       statuses +
@@ -462,22 +561,29 @@
     var plans = L.planSummary(benefit.offers).map(function (p) { return L.PLAN_LABELS[p]; }).join(' / ');
     var limitInfo = representativeLimit(benefit, evaluation);
     var stale = staleOffers(benefit).length > 0;
-    var restrictionTags = R.describeRestrictions(offersForCard(benefit, evaluation));
+    var restrictionTags = R.describeRestrictions(offersForCard(benefit, evaluation)).filter(function (tag) {
+      return tag.title.indexOf('允许地区：') !== 0;
+    });
+    var regionInfo = regionSummary(benefit, evaluation);
+    var categoryMeta = CV.meta(benefit.category);
     var isConfirm = evaluation && evaluation.state === 'confirm';
 
     var chips = '';
-    chips += '<span class="chip chip--category">' + esc(benefit.category) + '</span>';
+    chips += categoryChip(benefit.category);
     if (plans) chips += '<span class="chip chip--plan">' + esc(plans) + '</span>';
+    if (regionInfo) {
+      chips += '<span class="chip chip--region" title="' + esc(regionInfo.title) + '">地区：' + esc(regionInfo.text) + '</span>';
+    }
+    if (limitInfo.text) {
+      chips += '<span class="chip chip--limit" title="' + esc(limitInfo.text) + '">' + L.LIMIT_LABEL + esc(limitInfo.text) + '</span>';
+    } else if (limitInfo.varied) {
+      chips += '<span class="chip chip--limit" title="不同套餐额度不同，详见详情">' + L.LIMIT_LABEL + '按套餐不同</span>';
+    } else {
+      chips += '<span class="chip chip--limit" title="数据未提供额度，不代表不限">' + L.LIMIT_LABEL + '未知</span>';
+    }
     restrictionTags.forEach(function (tag) {
       chips += '<span class="chip chip--restrict" title="' + esc(tag.title) + '">' + esc(tag.text) + '</span>';
     });
-    if (limitInfo.text) {
-      chips += '<span class="chip chip--limit" title="' + esc(limitInfo.text) + '">额度：' + esc(limitInfo.text) + '</span>';
-    } else if (limitInfo.varied) {
-      chips += '<span class="chip chip--limit" title="不同套餐额度不同，详见详情">额度：按套餐不同</span>';
-    } else {
-      chips += '<span class="chip chip--limit" title="数据未提供额度，不代表不限">额度：未知</span>';
-    }
     if (stale) chips += '<span class="chip chip--stale">含待复核规则</span>';
 
     var reasons = '';
@@ -504,7 +610,7 @@
     var detailClass = isConfirm || !entryButton ? 'btn btn-primary btn-sm' : 'btn btn-ghost btn-sm';
     var detailLabel = isConfirm ? '查看条件' : '详情';
 
-    return '<div class="benefit-row" data-benefit-id="' + esc(benefit.id) + '">' +
+    return '<div class="benefit-row" data-cat="' + esc(categoryMeta.key) + '" data-benefit-id="' + esc(benefit.id) + '">' +
       '<div class="benefit-row-head">' +
       '<h4>' + esc(benefit.name) + '</h4>' +
       benefitStatusTag(evaluation) +
@@ -514,7 +620,6 @@
       '<p class="one-liner">' + esc(benefit.oneLiner) + '</p>' +
       '<div class="card-chips">' + chips + '</div>' +
       reasons +
-      '<p class="benefit-meta"><span class="meta-label">第一步</span>' + esc(benefit.firstStep) + '</p>' +
       '<p class="benefit-meta"><span class="meta-label">官方依据</span>' + sourceSummary(benefit) + '</p>' +
       '<div class="benefit-row-actions">' +
       '<button class="' + detailClass + '" type="button" data-action="open-detail" data-id="' + esc(benefit.id) +
@@ -643,7 +748,9 @@
       (L.VERIFY_LABELS[offer.verifyStatus] || offer.verifyStatus) + '</span>';
     if (stale) html += '<span class="status-tag is-warn">待复核</span>';
     if (isMatched) html += '<span class="status-tag is-ok">与你的资料匹配</span>';
-    html += '<span class="offer-limit">' + (offer.limitText ? '额度：' + esc(offer.limitText) : '额度未知（不代表不限）') + '</span>';
+    html += '<span class="offer-limit">' + (offer.limitText
+      ? L.LIMIT_LABEL + esc(offer.limitText)
+      : L.LIMIT_LABEL + '未知（不代表不限）') + '</span>';
     html += '</div>';
     var chips = offerConditionChips(offer);
     if (chips) html += '<div class="offer-conditions">' + chips + '</div>';
@@ -690,15 +797,16 @@
       '<div class="modal-head"><div class="modal-head-text">' +
       '<div class="modal-eyebrow">' + esc(benefit.category) + ' · ' + entryLabel + '</div>' +
       '<h2 id="detail-title">' + esc(benefit.name) + '</h2>' +
-      '<div class="card-chips"><span class="chip chip--plan">' + esc(plans) + '</span>' +
+      '<div class="card-chips">' + categoryChip(benefit.category) +
+      '<span class="chip chip--plan">' + esc(plans) + '</span>' +
       (state.source === 'sample' ? '<span class="chip chip--stale">样例条目 · 非真实权益</span>' : '') +
       (staleOffers(benefit).length ? '<span class="chip chip--stale">含待复核规则</span>' : '') +
       '</div></div>' +
       '<button class="modal-close" type="button" data-action="close-modal" aria-label="关闭详情">×</button></div>' +
       '<div class="modal-body">' +
       '<p class="detail-para">' + esc(benefit.description) + '</p>' +
-      '<div class="detail-section"><h3>第一步</h3><div class="first-step"><span class="first-step-index">1</span><p>' +
-      esc(benefit.firstStep) + '</p></div></div>' +
+      (benefit.usageHint ? '<div class="detail-section"><h3>在哪里用</h3><p class="detail-para usage-hint">' +
+        esc(benefit.usageHint) + '</p></div>' : '') +
       '<div class="detail-section"><h3>适用套餐与条件</h3><div class="offer-list">' + offersHtml + '</div></div>' +
       '<div class="detail-section"><h3>官方来源与核实日期</h3><div class="source-list">' + sourcesHtml + '</div></div>' +
       '<div class="detail-note"><span aria-hidden="true">i</span><span>入口只会在系统默认浏览器中打开 Google 官方页面；是否已登录或功能可用，取决于你的账号与地区。</span></div>' +
@@ -772,16 +880,43 @@
   }
 
   function collectVariants(plan) {
-    var seen = {};
-    if (state.data) {
-      state.data.benefits.forEach(function (benefit) {
-        (benefit.offers || []).forEach(function (offer) {
-          if (plan && offer.plan !== plan) return;
-          (offer.variants || []).forEach(function (value) { seen[value] = true; });
-        });
-      });
-    }
-    return Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); });
+    return P.variantsForPlan(state.data ? state.data.benefits : [], plan);
+  }
+
+  function subTierOptionsHtml(plan, selected) {
+    if (!plan) return '<option value="">请先选择套餐</option>';
+    var variants = collectVariants(plan);
+    return '<option value="">不确定</option>' + variants.map(function (value) {
+      return '<option value="' + esc(value) + '"' + (value === selected ? ' selected' : '') + '>' +
+        esc(P.subTierLabel(value)) + '</option>';
+    }).join('');
+  }
+
+  function subTierHintText(plan) {
+    if (!plan) return '先选择套餐，再选择该套餐对应的子档；子档留空按「不确定」处理。';
+    var values = collectVariants(plan).map(function (value) { return P.subTierLabel(value); });
+    return values.length
+      ? '只列出 ' + L.PLAN_LABELS[plan] + ' 在该数据中的子档：' + values.join(' / ') +
+        '；留空按「不确定」处理，相关规则会进入「需确认」。'
+      : '该套餐在数据中没有子档限制，保持「不确定」即可。';
+  }
+
+  function subTierFieldHtml(profile) {
+    var plan = profile.plan || '';
+    var selected = plan ? (P.normalizeSubTier(profile.subTier, collectVariants(plan)) || '') : '';
+    return '<div class="field"><label for="profile-subtier">子档</label>' +
+      '<select id="profile-subtier" name="subTier"' + (plan ? '' : ' disabled') + '>' +
+      subTierOptionsHtml(plan, selected) + '</select>' +
+      '<span class="field-hint" id="subtier-hint">' + esc(subTierHintText(plan)) + '</span></div>';
+  }
+
+  function refreshSubTierField(plan) {
+    var select = document.getElementById('profile-subtier');
+    var hint = document.getElementById('subtier-hint');
+    if (!select) return;
+    select.innerHTML = subTierOptionsHtml(plan, '');
+    select.disabled = !plan;
+    if (hint) hint.textContent = subTierHintText(plan);
   }
 
   var regionUi = null;
@@ -964,15 +1099,10 @@
       var checked = profile.plan === plan ? ' checked' : '';
       var variants = collectVariants(plan);
       var desc = variants.length
-        ? '子档 ' + variants.map(function (v) { return L.PLAN_LABELS[v] || v; }).join(' / ')
+        ? '子档 ' + variants.map(P.subTierLabel).join(' / ')
         : '无子档限制';
       return '<label class="plan-option"><input type="radio" name="plan" value="' + plan + '"' + checked + '>' +
         '<strong>' + L.PLAN_LABELS[plan] + '</strong><span>' + esc(desc) + '</span></label>';
-    }).join('');
-
-    var allVariants = collectVariants();
-    var subtierSuggestions = allVariants.map(function (value) {
-      return '<option value="' + esc(value) + '"></option>';
     }).join('');
 
     var html =
@@ -994,10 +1124,7 @@
       '<option value="">不确定</option>' +
       '<option value="owner"' + (profile.role === 'owner' ? ' selected' : '') + '>本人订阅</option>' +
       '<option value="family"' + (profile.role === 'family' ? ' selected' : '') + '>家庭成员</option></select></div>' +
-      '<div class="field"><label for="profile-subtier">子档（可选）</label>' +
-      '<input id="profile-subtier" name="subTier" type="text" list="subtier-suggestions" value="' + esc(profile.subTier || '') + '" placeholder="例如 5tb、20x；不确定可留空" autocomplete="off">' +
-      '<datalist id="subtier-suggestions">' + subtierSuggestions + '</datalist>' +
-      '<span class="field-hint">子档通常与存储容量或功能额度有关，可参考套餐下方建议；留空的维度不会推断，相关规则会进入「需确认」。清空套餐后回到「全部权益」。</span></div>' +
+      subTierFieldHtml(profile) +
       '<div class="form-actions">' +
       '<button class="btn btn-primary" type="submit">保存并查看我的权益</button>' +
       '<button class="btn btn-secondary" type="button" data-action="close-modal">取消</button>' +
@@ -1010,6 +1137,12 @@
     if (first) first.focus();
     var form = document.getElementById('profile-form');
     form.addEventListener('submit', onProfileSubmit);
+    Array.prototype.forEach.call(
+      modalRoot().querySelectorAll('input[name="plan"]'),
+      function (radio) {
+        radio.addEventListener('change', function () { refreshSubTierField(radio.value); });
+      }
+    );
     initRegionCombo(profile.region);
   }
 
@@ -1030,12 +1163,16 @@
       toast('请选择 Plus、Pro 或 Ultra 套餐；也可以只保存浏览目的或取消。', 'warn');
       return;
     }
+    var subTierField = document.getElementById('profile-subtier');
     var profile = normalizeProfile({
       plan: selected.value,
       region: document.getElementById('profile-region').value,
       billing: document.getElementById('profile-billing').value,
       role: document.getElementById('profile-role').value,
-      subTier: document.getElementById('profile-subtier').value
+      subTier: P.normalizeSubTier(
+        subTierField ? subTierField.value : null,
+        collectVariants(selected.value)
+      )
     });
     saveProfile(profile);
     savePurpose(purposeValue);
@@ -1073,6 +1210,10 @@
       '<div class="modal-body">' +
       '<div class="about-text">本软件为第三方整理的导航指南，与 Google 无隶属关系；权益内容以 Google 官方页面为准。</div>' +
       '<dl class="about-meta">' +
+      '<dt>应用版本</dt><dd>' + esc(state.appVersion || '本机构建') + '</dd>' +
+      '<dt>安装包签名</dt><dd>未签名。Windows SmartScreen 可能显示「未知发布者」并阻止首次运行；' +
+      '请只从你信任的下载渠道获取，并用发布页提供的 SHA-256 核对文件。识别可信文件后可在 SmartScreen 提示中' +
+      '选择「更多信息 → 仍要运行」，但不要为此关闭系统防护或 Defender。</dd>' +
       '<dt>数据版本</dt><dd>' + esc(state.data ? state.data.dataVersion : '未加载') + '</dd>' +
       '<dt>数据来源</dt><dd>' + (state.source === 'sample' ? '界面样例（非真实权益）' : '正式数据') + ' · ' + esc(state.fileName || '') + '</dd>' +
       '<dt>最近核实</dt><dd>' + esc(verified) + '</dd>' +
@@ -1092,11 +1233,13 @@
 
   function renewalDraft(root) {
     var checkedMode = root.querySelector('input[name="renewal-mode"]:checked');
+    var planField = root.querySelector('#renewal-plan');
     return N.normalizeSettings({
       enabled: root.querySelector('#renewal-enabled').checked,
       mode: checkedMode ? checkedMode.value : 'single',
       expiryDate: root.querySelector('#renewal-date').value,
-      billingDay: Number(root.querySelector('#renewal-day').value)
+      billingDay: Number(root.querySelector('#renewal-day').value),
+      plan: planField ? planField.value : null
     });
   }
 
@@ -1127,6 +1270,11 @@
     state.modal = 'renewal';
     state.lastFocusEl = document.activeElement;
     var settings = state.renewal || N.normalizeSettings(null);
+    var planValue = settings.plan || (state.profile && state.profile.plan) || '';
+    var planOptions = '<option value="">不指定套餐名</option>' + L.PLANS.map(function (plan) {
+      return '<option value="' + plan + '"' + (planValue === plan ? ' selected' : '') + '>' +
+        L.PLAN_LABELS[plan] + ' 套餐</option>';
+    }).join('');
     var dayOptions = '';
     for (var day = 1; day <= 31; day += 1) {
       dayOptions += '<option value="' + day + '"' + (settings.billingDay === day ? ' selected' : '') + '>' +
@@ -1142,6 +1290,9 @@
       '<div class="modal-body"><form id="renewal-form" class="form-grid" novalidate>' +
       '<label class="switch-row"><input id="renewal-enabled" type="checkbox"' + (settings.enabled ? ' checked' : '') + '>' +
       '<span><strong>开启续费提醒</strong><small>只在到期或扣费日前 3 天、1 天各提醒一次；错过当天不补发。</small></span></label>' +
+      '<div class="field"><label for="renewal-plan">提醒中的套餐名</label>' +
+      '<select id="renewal-plan">' + planOptions + '</select>' +
+      '<span class="field-hint">选择后会写进系统通知标题与正文；不指定时使用通用文案。</span></div>' +
       '<fieldset class="renewal-modes"><legend>提醒依据（二选一）</legend>' +
       '<label class="radio-row"><input type="radio" name="renewal-mode" value="single"' +
       (settings.mode === 'single' ? ' checked' : '') + '><span>一次性到期日</span></label>' +
@@ -1154,10 +1305,13 @@
       '</fieldset>' +
       '<label class="switch-row"><input id="renewal-autostart" type="checkbox"' + (state.autostart ? ' checked' : '') + '>' +
       '<span><strong>登录时自动启动</strong><small>默认关闭；开启后应用启动时最小化到托盘，便于触发提醒。</small></span></label>' +
+      '<label class="switch-row"><input id="renewal-close-tray" type="checkbox"' + (state.closeToTray ? ' checked' : '') + '>' +
+      '<span><strong>关闭主窗口时缩到托盘</strong><small>默认开启；取消选中后，点击关闭按钮会直接退出应用，也不再后台提醒。</small></span></label>' +
       '<p id="renewal-preview" class="renewal-preview"></p>' +
       '<p id="renewal-error" class="form-error" hidden></p>' +
       '<div class="form-actions">' +
       '<button class="btn btn-primary" type="submit">保存提醒设置</button>' +
+      '<button class="btn btn-secondary" id="renewal-test" type="button">立即测试提醒</button>' +
       '<button class="btn btn-secondary" type="button" data-action="close-modal">取消</button>' +
       '</div>' +
       '<p class="field-hint">提醒由本应用在运行时发出，不代表已开通或已扣费；请以 Google 官方渠道为准。关闭窗口后应用仍在托盘运行，可从托盘「明确退出」。</p>' +
@@ -1168,9 +1322,33 @@
     form.addEventListener('submit', onRenewalSubmit);
     form.addEventListener('change', function () { syncRenewalForm(root); showRenewalError(root, []); });
     form.addEventListener('input', function () { syncRenewalForm(root); showRenewalError(root, []); });
+    var testButton = root.querySelector('#renewal-test');
+    if (testButton) testButton.addEventListener('click', function () { onRenewalTest(root); });
     syncRenewalForm(root);
     var first = root.querySelector('#renewal-enabled');
     if (first) first.focus();
+  }
+
+  async function onRenewalTest(root) {
+    var draft = renewalDraft(root);
+    var validation = N.validateSettings(draft, TODAY);
+    if (!validation.ok) {
+      showRenewalError(root, validation.errors);
+      return;
+    }
+    var result;
+    try {
+      result = await window.benefitsApi.renewalTest(draft);
+    } catch (err) {
+      showRenewalError(root, ['测试通知失败：主进程通信异常']);
+      return;
+    }
+    if (!result || !result.ok) {
+      showRenewalError(root, [(result && result.error) || '测试通知发送失败']);
+      return;
+    }
+    showRenewalError(root, []);
+    toast('已发送一条测试通知；正式提醒计划与去重记录未改变。', null);
   }
 
   async function onRenewalSubmit(event) {
@@ -1183,6 +1361,7 @@
       return;
     }
     var wantAutostart = root.querySelector('#renewal-autostart').checked;
+    var wantCloseToTray = root.querySelector('#renewal-close-tray').checked;
     var result;
     try {
       result = await window.benefitsApi.renewalSave(draft);
@@ -1206,6 +1385,15 @@
         autoError = '开机自启设置失败';
       }
     }
+    if (wantCloseToTray !== state.closeToTray) {
+      try {
+        var behavior = await window.benefitsApi.setWindowBehavior(wantCloseToTray);
+        if (behavior && behavior.ok) state.closeToTray = behavior.closeToTray;
+        else autoError = autoError || '关闭窗口行为保存失败';
+      } catch (err) {
+        autoError = autoError || '关闭窗口行为保存失败';
+      }
+    }
     closeModal();
     renderHeader();
     toast(autoError
@@ -1222,6 +1410,7 @@
       state.renewal = result.settings;
       state.renewalNext = result.next;
       state.autostart = !!(result.autostart && result.autostart.enabled);
+      if (typeof result.closeToTray === 'boolean') state.closeToTray = result.closeToTray;
       renderHeader();
     } catch (err) {
       /* 读取失败时保持未配置状态，不影响权益浏览 */
@@ -1293,6 +1482,7 @@
     els.tabMine.addEventListener('click', function () { switchView('mine'); });
     els.tabAll.addEventListener('click', function () { switchView('all'); });
     els.profileButton.addEventListener('click', openProfile);
+    if (els.themeButton) els.themeButton.addEventListener('click', cycleTheme);
     els.aboutButton.addEventListener('click', openAbout);
     if (els.renewalButton) els.renewalButton.addEventListener('click', openRenewal);
 
@@ -1429,6 +1619,10 @@
       state.source = response.source;
       state.fileName = response.fileName;
       state.loadError = null;
+      if (state.profile) {
+        var sanitized = sanitizeProfile(state.profile);
+        if (sanitized !== state.profile) saveProfile(sanitized);
+      }
       render();
     } catch (err) {
       state.loading = false;
@@ -1449,6 +1643,8 @@
       profileDot: document.getElementById('profile-dot'),
       renewalButton: document.getElementById('renewal-button'),
       renewalDot: document.getElementById('renewal-dot'),
+      themeButton: document.getElementById('theme-button'),
+      themeIcon: document.getElementById('theme-icon'),
       aboutButton: document.getElementById('about-button'),
       bannerSlot: document.getElementById('banner-slot'),
       search: document.getElementById('search-input'),
@@ -1470,6 +1666,15 @@
 
     state.profile = normalizeProfile(readJson(KEY_PROFILE, null));
     state.purpose = X.normalizePurpose(readJson(KEY_PURPOSE, null));
+    applyTheme(readJson(KEY_THEME, 'system'));
+    if (window.matchMedia) {
+      var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      var onSchemeChange = function () {
+        if (state.theme === 'system') applyTheme('system');
+      };
+      if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSchemeChange);
+      else if (darkQuery.addListener) darkQuery.addListener(onSchemeChange);
+    }
     loadFavorites();
     var rawOpens = readJson(KEY_OPENS, {});
     state.opens = X.normalizeOpenMap(rawOpens);
@@ -1486,7 +1691,18 @@
     }
     render();
     loadRenewalSettings();
+    loadAppInfo();
     loadData();
+  }
+
+  async function loadAppInfo() {
+    if (!window.benefitsApi || !window.benefitsApi.appInfo) return;
+    try {
+      var info = await window.benefitsApi.appInfo();
+      if (info && info.ok) state.appVersion = info.version || '';
+    } catch (err) {
+      /* 版本信息只用于「关于」，失败不影响主界面 */
+    }
   }
 
   /* ---------- 截图 / 键盘验证钩子（仅本机 UI 验证使用） ---------- */
@@ -1527,6 +1743,9 @@
       renewalNext: state.renewalNext,
       renewalDot: !!(els.renewalDot && !els.renewalDot.hidden),
       autostart: state.autostart,
+      closeToTray: state.closeToTray,
+      theme: state.theme,
+      effectiveDark: !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches),
       cardCount: document.querySelectorAll('.site-card').length,
       benefitRowCount: document.querySelectorAll('.benefit-row').length,
       sectionCount: document.querySelectorAll('.site-card').length,
@@ -1620,6 +1839,22 @@
     },
     openDetail: function (id) { openDetail(id, null); },
     openProfile: openProfile,
+    setTheme: function (value) {
+      applyTheme(value);
+      return reviewSnapshot();
+    },
+    cycleTheme: cycleTheme,
+    subTierSnapshot: function () {
+      var el = document.getElementById('profile-subtier');
+      if (!el) return null;
+      return {
+        disabled: el.disabled,
+        value: el.value,
+        options: Array.prototype.map.call(el.options, function (option) {
+          return { value: option.value, label: option.textContent };
+        })
+      };
+    },
     setPurpose: function (value) {
       savePurpose(value);
       renderToolbar();
@@ -1641,6 +1876,19 @@
       handleRegionInput();
       return regionSnapshot();
     },
+    selectPlan: function (plan) {
+      var radio = modalRoot().querySelector('input[name="plan"][value="' + String(plan).replace(/"/g, '\\"') + '"]');
+      if (!radio) return null;
+      radio.checked = true;
+      refreshSubTierField(radio.value);
+      return this.subTierSnapshot();
+    },
+    selectSubTier: function (value) {
+      var select = document.getElementById('profile-subtier');
+      if (!select) return null;
+      select.value = value === null || value === undefined ? '' : String(value);
+      return this.subTierSnapshot();
+    },
     regionSnapshot: regionSnapshot,
     selectRegionValue: function (code) {
       if (!regionUi) return null;
@@ -1658,6 +1906,12 @@
       root.querySelector('#renewal-date').value = value.expiryDate || '';
       root.querySelector('#renewal-day').value = String(value.billingDay || 15);
       root.querySelector('#renewal-autostart').checked = !!(settings && settings.autostart);
+      if (settings && settings.plan && root.querySelector('#renewal-plan')) {
+        root.querySelector('#renewal-plan').value = settings.plan;
+      }
+      if (settings && typeof settings.closeToTray === 'boolean') {
+        root.querySelector('#renewal-close-tray').checked = settings.closeToTray;
+      }
       syncRenewalForm(modalRoot());
       return renewalPreviewText(value);
     },

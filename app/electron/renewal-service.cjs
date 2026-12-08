@@ -2,6 +2,7 @@
 
 const { Notification, powerMonitor } = require('electron');
 const Settings = require('./app-settings.cjs');
+const Renewal = require('../shared/renewal.js');
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -36,6 +37,19 @@ function check(trigger) {
   return delivered.map(function (item) { return item.key; });
 }
 
+function test(rawSettings) {
+  if (!Notification.isSupported()) {
+    return { ok: false, error: '当前系统不支持桌面通知' };
+  }
+  const preview = Renewal.previewNotification(rawSettings, Settings.todayISO());
+  try {
+    deliver(preview);
+    return { ok: true, preview: preview };
+  } catch (err) {
+    return { ok: false, error: '测试通知发送失败' };
+  }
+}
+
 function start(options) {
   hooks = options || {};
   if (started) return { ok: true };
@@ -59,5 +73,6 @@ function stop() {
 module.exports = {
   start,
   stop,
-  check
+  check,
+  test
 };

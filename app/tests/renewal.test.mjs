@@ -124,6 +124,40 @@ test('下一次提醒日期用于界面提示', () => {
   assert.equal(Renewal.nextUpcoming({ enabled: false }, '2026-12-08'), null);
 });
 
+test('提醒文案包含套餐名与日期，未指定套餐时使用通用文案', () => {
+  const withPlan = Renewal.evaluateReminders(
+    { enabled: true, mode: 'single', expiryDate: '2026-12-20', billingDay: null, plan: 'pro' },
+    '2026-12-17'
+  )[0];
+  assert.match(withPlan.title, /Pro/);
+  assert.match(withPlan.body, /2026-12-20/);
+  assert.match(withPlan.body, /Pro 套餐/);
+
+  const withoutPlan = Renewal.evaluateReminders(
+    { enabled: true, mode: 'single', expiryDate: '2026-12-20', billingDay: null },
+    '2026-12-17'
+  )[0];
+  assert.equal(withoutPlan.title, 'Pro 权益续费提醒');
+});
+
+test('立即测试提醒只生成预览文案，不修改去重记录', () => {
+  const notified = { 'single:2026-12-20:d3': '2026-12-17' };
+  const before = JSON.stringify(notified);
+  const preview = Renewal.previewNotification(
+    { enabled: true, mode: 'single', expiryDate: '2026-12-20', plan: 'ultra' },
+    '2026-12-17'
+  );
+  assert.match(preview.title, /测试/);
+  assert.match(preview.title, /Ultra/);
+  assert.match(preview.body, /2026-12-20/);
+  assert.equal(JSON.stringify(notified), before);
+  assert.deepEqual(Renewal.evaluateReminders(
+    { enabled: true, mode: 'single', expiryDate: '2026-12-20', plan: 'ultra' },
+    '2026-12-17',
+    notified
+  ), []);
+});
+
 test('去重记录会清理过期项', () => {
   const old = Renewal.pruneNotified({ 'single:2020-01-10:d3': '2020-01-07' }, '2026-12-08');
   assert.deepEqual(old, {});

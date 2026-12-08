@@ -51,8 +51,13 @@
       expiryDate: isDate(source.expiryDate) ? source.expiryDate : null,
       billingDay: Number.isInteger(billingDay) && billingDay >= 1 && billingDay <= 31
         ? billingDay
-        : null
+        : null,
+      plan: L.PLANS.indexOf(source.plan) === -1 ? null : source.plan
     };
+  }
+
+  function planPrefix(plan) {
+    return L.PLAN_LABELS[plan] ? L.PLAN_LABELS[plan] + ' 套餐' : '';
   }
 
   function validateSettings(raw, todayISO) {
@@ -76,15 +81,18 @@
     return days === 1 ? '明天' : days + ' 天后';
   }
 
-  function makeCandidate(mode, dueDate, triggerDays) {
+  function makeCandidate(mode, dueDate, triggerDays, plan) {
     var when = describeTrigger(triggerDays);
     var dateText = dueDate;
-    var title = 'Pro 权益续费提醒';
+    var planText = planPrefix(plan);
+    var title = planText ? planText + '续费提醒' : 'Pro 权益续费提醒';
+    var subject = planText ? '你的' + planText : '你填写的订阅';
     var body;
     if (mode === 'single') {
-      body = when + '（' + dateText + '）是你填写的订阅到期日。请按官方渠道确认续费状态；本提醒不代表已开通或已扣费。';
+      body = when + '（' + dateText + '）是' + subject + '到期日。请按官方渠道确认续费状态；本提醒不代表已开通或已扣费。';
     } else {
-      body = '按你填写的每月扣费日，' + when + '（' + dateText + '）将到期扣费。请按官方渠道确认订阅状态；本提醒不代表已扣费。';
+      body = '按你填写的每月扣费日，' + when + '（' + dateText + '）将到期扣费。' +
+        (planText ? '当前套餐为' + planText + '。' : '') + '请按官方渠道确认订阅状态；本提醒不代表已扣费。';
     }
     return {
       key: mode + ':' + dueDate + ':d' + triggerDays,
@@ -96,12 +104,12 @@
     };
   }
 
-  function matchTrigger(mode, dueDate, todayISO, notified, out) {
+  function matchTrigger(mode, dueDate, todayISO, notified, out, plan) {
     TRIGGER_DAYS.forEach(function (days) {
       if (addDaysISO(dueDate, -days) !== todayISO) return;
       var key = mode + ':' + dueDate + ':d' + days;
       if (notified && notified[key]) return;
-      out.push(makeCandidate(mode, dueDate, days));
+      out.push(makeCandidate(mode, dueDate, days, plan));
     });
   }
 
@@ -113,7 +121,7 @@
 
     if (settings.mode === 'single') {
       if (!settings.expiryDate || settings.expiryDate < todayISO) return [];
-      matchTrigger('single', settings.expiryDate, todayISO, seen, out);
+      matchTrigger('single', settings.expiryDate, todayISO, seen, out, settings.plan);
       return out;
     }
 
@@ -123,7 +131,7 @@
       var date = new Date(Date.UTC(parts[0], parts[1] - 1 + offset, 1));
       var due = monthlyDueDate(date.getUTCFullYear(), date.getUTCMonth() + 1, settings.billingDay);
       if (due < todayISO) continue;
-      matchTrigger('monthly', due, todayISO, seen, out);
+      matchTrigger('monthly', due, todayISO, seen, out, settings.plan);
     }
     return out;
   }
@@ -151,6 +159,26 @@
     var next = Object.assign({}, notified || {});
     (keys || []).forEach(function (key) { next[key] = todayISO; });
     return pruneNotified(next, todayISO);
+  }
+
+  function previewNotification(rawSettings, todayISO) {
+    var settings = normalizeSettings(rawSettings);
+    var today = isDate(todayISO) ? todayISO : L.todayISOFrom(new Date());
+    var due = settings.expiryDate;
+    if (settings.mode === 'monthly' && settings.billingDay) {
+      var parts = today.split('-').map(Number);
+      for (var offset = 0; offset <= 2; offset += 1) {
+        var date = new Date(Date.UTC(parts[0], parts[1] - 1 + offset, 1));
+        var candidate = monthlyDueDate(date.getUTCFullYear(), date.getUTCMonth() + 1, settings.billingDay);
+        if (candidate >= today) { due = candidate; break; }
+      }
+    }
+    if (!due || due < today) due = today;
+    var message = makeCandidate(settings.mode, due, 1, settings.plan);
+    return {
+      title: '【测试】' + message.title,
+      body: '这是一条测试通知，不会影响正式提醒计划和去重记录。' + message.body
+    };
   }
 
   function nextUpcoming(rawSettings, todayISO) {
@@ -181,6 +209,7 @@
     normalizeSettings: normalizeSettings,
     validateSettings: validateSettings,
     evaluateReminders: evaluateReminders,
+    previewNotification: previewNotification,
     markNotified: markNotified,
     pruneNotified: pruneNotified,
     nextUpcoming: nextUpcoming,

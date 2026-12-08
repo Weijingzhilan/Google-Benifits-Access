@@ -101,6 +101,21 @@ test('数据校验拒绝常见错误', () => {
   assert.equal(logic.validateBenefitData(makeValidData(), { validateUrl: urlPolicy.validate }).ok, true);
 });
 
+test('使用入口提示可省略，填写时必须是非空字符串', () => {
+  const data = makeValidData();
+  const benefit = data.benefits[0];
+  delete benefit.firstStep;
+  assert.equal(logic.validateBenefitData(data).ok, true);
+  benefit.usageHint = '在侧边栏点 Gemini 图标。';
+  assert.equal(logic.validateBenefitData(data).ok, true);
+  for (const invalidHint of ['  ', null, 1]) {
+    benefit.usageHint = invalidHint;
+    const result = logic.validateBenefitData(data);
+    assert.equal(result.ok, false);
+    assert.match(result.errors.join(' '), /usageHint/);
+  }
+});
+
 test('样例数据在 Pro 资料下产生预期的匹配 / 需确认 / 隐藏分组', () => {
   const profile = { plan: 'pro', region: null, billing: null, role: 'owner', subTier: null };
   const groups = { match: [], confirm: [], hidden: [] };

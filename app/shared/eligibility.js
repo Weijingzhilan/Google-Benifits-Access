@@ -33,6 +33,7 @@
     CN: '中国大陆', US: '美国', JP: '日本', GB: '英国', CA: '加拿大',
     IN: '印度', BR: '巴西', DE: '德国', FR: '法国', AU: '澳大利亚'
   };
+  var LIMIT_LABEL = '额度/限制：';
   var BILLING_LABELS = { paid: '付费订阅', trial: '试用' };
   var ROLE_LABELS = { owner: '本人订阅', family: '家庭成员' };
   var STALE_AFTER_DAYS = 30;
@@ -273,9 +274,12 @@
       if (!isNonEmptyString(b.id)) err(p + '.id', '必须是非空字符串');
       else if (ids[b.id]) err(p + '.id', 'ID 重复：' + b.id);
       else ids[b.id] = true;
-      ['name', 'oneLiner', 'description', 'firstStep'].forEach(function (field) {
+      ['name', 'oneLiner', 'description'].forEach(function (field) {
         if (!isNonEmptyString(b[field])) err(p + '.' + field, '必须是非空字符串');
       });
+      if (b.usageHint !== undefined && !isNonEmptyString(b.usageHint)) {
+        err(p + '.usageHint', '如存在必须是非空字符串');
+      }
       if (CATEGORIES.indexOf(b.category) === -1) err(p + '.category', '必须是第 5 节的场景分类名');
       if (!Array.isArray(b.keywords) || b.keywords.some(function (k) { return typeof k !== 'string'; })) {
         err(p + '.keywords', '必须是字符串数组');
@@ -376,6 +380,7 @@
     PLAN_LABELS: PLAN_LABELS,
     ENTRY_TYPES: ENTRY_TYPES,
     ENTRY_LABELS: ENTRY_LABELS,
+    LIMIT_LABEL: LIMIT_LABEL,
     VERIFY_LABELS: VERIFY_LABELS,
     REGION_LABELS: REGION_LABELS,
     BILLING_LABELS: BILLING_LABELS,
